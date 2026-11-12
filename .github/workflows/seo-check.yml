@@ -1,0 +1,19 @@
+name: Check generated subject pages
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/build-seo.mjs
+      - name: Fail if index.html changed without re-running the generator
+        run: |
+          git add -A
+          git diff --cached --exit-code --stat || { echo "Run: node tools/build-seo.mjs and commit the result"; exit 1; }

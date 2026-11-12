@@ -6,6 +6,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Course 18 Atlas: an unofficial map of the MIT math major</title>
 <meta name="description" content="Unofficial interactive map of the MIT math major (Course 18): plan a degree by field, trace the prerequisites for any subject, compare two degrees, and find free OCW resources for each course.">
+<link rel="canonical" href="https://sidlad.github.io/course18-atlas/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Course 18 Atlas">
+<meta property="og:title" content="Course 18 Atlas: an unofficial map of the MIT math major">
+<meta property="og:description" content="Plan an MIT math degree by field, trace the prerequisites for any subject, compare two degrees, and find free OCW resources for each course.">
+<meta property="og:url" content="https://sidlad.github.io/course18-atlas/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Course 18 Atlas","url":"https://sidlad.github.io/course18-atlas/","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser)","isAccessibleForFree":true,"description":"Unofficial interactive map of the MIT math major (Course 18): degree plans by field, prerequisites for every subject and free OpenCourseWare resources."}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=STIX+Two+Text:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
@@ -182,10 +189,9 @@ svg{display:block}
 footer{font-size:12.5px;color:var(--muted);max-width:85ch}
 @media (prefers-reduced-motion:no-preference){.drawer{transition:transform .2s}}
 </style>
-
-<div class="wrap">
 </head>
 <body>
+<div class="wrap">
 <header>
   <div>
     <h1>Course 18 Atlas</h1>
@@ -228,6 +234,7 @@ footer{font-size:12.5px;color:var(--muted);max-width:85ch}
 
 <section>
   <div class="src">
+    <a href="subjects/">Every subject, one page each</a>
     <a href="https://math.mit.edu/academics/undergrad/major/course18/" target="_blank" rel="noopener">Course 18 requirements (Fall 2026+)</a>
     <a href="https://math.mit.edu/academics/undergrad/major/old-degree-requirements.html" target="_blank" rel="noopener">Pre-Fall 2026 requirements and CI-M lists</a>
     <a href="https://math.mit.edu/academics/undergrad/roadmaps.html" target="_blank" rel="noopener">Department roadmaps by field</a>
@@ -967,6 +974,8 @@ document.getElementById("zin").addEventListener("click",()=>{zoom=Math.min(2,zoo
 document.getElementById("zout").addEventListener("click",()=>{zoom=Math.max(0.3,zoom-0.1);applyZoom()});
 document.getElementById("zfit").addEventListener("click",()=>{zoom=Math.max(0.3,(document.getElementById("mapscroll").clientWidth-4)/W);drawMap()});
 render();
+// Deep link from the subject pages: #18.701 opens that subject.
+{const d=decodeURIComponent((location.hash||"").slice(1)); if(M[d]) open(d);}
 </script>
 </body>
 </html>
