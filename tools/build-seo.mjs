@@ -24,7 +24,7 @@ const subj = (id, prefix) => (M[id] ? `<a href="${prefix}${encodeURIComponent(id
 
 // Reverse edges: what each subject leads to.
 const leadsTo = Object.fromEntries(N.map((n) => [n.id, []]));
-for (const n of N) for (const g of n.p || []) for (const id of g) if (leadsTo[id] && !leadsTo[id].includes(n.id)) leadsTo[id].push(n.id);
+for (const n of N) for (const g of n.catalogP || n.p || []) for (const id of g) if (leadsTo[id] && !leadsTo[id].includes(n.id)) leadsTo[id].push(n.id);
 
 // Which fields list each subject.
 const inFields = Object.fromEntries(N.map((n) => [n.id, []]));
@@ -76,6 +76,7 @@ ${FOOT}
 const plainDesc = (n) => n.d.replace(/\s+/g, ' ').trim();
 
 function prereqHtml(n, prefix) {
+  if (n.catalog) return `<p>${esc(n.catalog.rule)}</p>`;
   if (n.two) return '<p>Any two math subjects numbered 18.100 or above.</p>';
   const groups = n.p || [];
   if (!groups.length) return '<p>None.</p>';
@@ -93,14 +94,15 @@ function subjectPage(n) {
             : `<li><a href="${esc(resUrl(r))}" rel="noopener">${esc(r[2])}</a> <span class="muted">(${r[0] === 'o' ? 'MIT OpenCourseWare' : 'web'}${r[3] ? ', ' + esc(r[3]) : ''})</span></li>`,
         )
         .join('')}</ul>`
-    : '<p>MIT has not published this subject on OpenCourseWare.</p>';
-  const along = (n.c || []).length
+    : `<p><a href="https://ocw.mit.edu/search/?q=${encodeURIComponent(n.id)}">Search MIT OpenCourseWare</a></p>`;
+  const along = !n.catalog && (n.c || []).length
     ? `<h2>Can be taken in the same term</h2><ul>${n.c.map((g) => `<li>${g.map((id) => subj(id, prefix)).join(' <em>or</em> ')}</li>`).join('')}</ul>`
     : '';
   const next = leadsTo[n.id].length ? `<h2>What it leads to</h2><ul>${leadsTo[n.id].map((id) => `<li>${subj(id, prefix)}</li>`).join('')}</ul>` : '';
   const fields = inFields[n.id].length ? `<h2>Fields that use it</h2><p>${inFields[n.id].map(esc).join(', ')}</p>` : '';
-  const body = `<h1>${esc(n.id)} ${esc(n.t)}</h1>
-<p>${esc(plainDesc(n))}</p>
+  const body = `<h1>${esc(n.number||n.id)} ${esc(n.t)}</h1>
+${n.d?`<p>${esc(plainDesc(n))}</p>`:''}
+${n.catalog?`<p>${[n.catalog.level,n.catalog.offering,n.catalog.units,...n.catalog.aliases].filter(Boolean).map(esc).join(' · ')} · <a href="https://student.mit.edu/catalog/${n.catalog.registrar}.html#${n.number.replace(/J$/,'')}">MIT Registrar</a></p>`:''}
 <a class="btn" href="../../#${encodeURIComponent(n.id)}">See ${esc(n.id)} on the interactive map</a>
 <h2>Prerequisites</h2>
 ${prereqHtml(n, prefix)}

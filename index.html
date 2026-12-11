@@ -243,7 +243,7 @@ footer{font-size:12.5px;color:var(--muted);max-width:85ch}
     <a href="https://math.mit.edu/~poonen/notes02.pdf" target="_blank" rel="noopener">Poonen's 18.02 notes</a>
   </div>
 </section>
-<footer>Prerequisites come from the MIT Catalog; field lists come from the department roadmaps; degree rules come from the department's requirement pages (checked October 2026). The sample plans are one valid way to meet the rules, not advice from MIT. Schedules assume at most one math subject per term in year one and two per term after that, and skip non-math GIRs. Many students place out of 18.01 or 18.02. Confirm a real plan with the Math Undergraduate Office. <strong>Unofficial. Not affiliated with or endorsed by MIT.</strong></footer>
+<footer>Prerequisites come from the MIT Catalog; field lists come from the department roadmaps; degree rules come from the department's requirement pages (degree rules checked October 2026, catalog coverage checked December 2026). The sample plans are one valid way to meet the rules, not advice from MIT. Schedules assume at most one math subject per term in year one and two per term after that, and skip non-math GIRs. Many students place out of 18.01 or 18.02. Confirm a real plan with the Math Undergraduate Office. <strong>Unofficial. Not affiliated with or endorsed by MIT.</strong></footer>
 </div>
 
 <aside class="drawer" id="drawer" hidden aria-label="Subject details"></aside>
@@ -348,10 +348,241 @@ const N=[
 {id:"18.336J",s:"Fast methods",t:"Fast Methods for Partial Differential and Integral Equations",a:22,p:[["18.335J"]],grad:1,d:"Fast algorithms for large PDE and integral-equation problems."},
 {id:"18.821",s:"Project lab",t:"Project Laboratory in Mathematics",a:60,p:[],two:1,d:"Small teams work on open-ended problems and write them up as papers. Communication-intensive. Needs two math subjects numbered 18.100 or above. The roadmaps suggest it for every field."}
 ];
+const catalog={
+"18.01":{"title":"Calculus","rule":"None","p":[],"c":[],"level":"Undergrad","offering":"Fall, Spring","units":"5-0-7 units. CALC I","aliases":[],"registrar":"m18a"},
+"18.01A":{"title":"Calculus","rule":"Knowledge of differentiation and elementary integration","p":[["Knowledge of differentiation"],["elementary integration"]],"c":[],"level":"Undergrad","offering":"Fall","units":"5-0-7 units. CALC I","aliases":[],"registrar":"m18a"},
+"18.01L":{"title":"Calculus","rule":"None","p":[],"c":[],"level":"Undergrad","offering":"Fall, IAP","units":"5-0-7 units. CALC I","aliases":[],"registrar":"m18a"},
+"18.02":{"title":"Calculus","rule":"Calculus I (GIR)","p":[["18.01"]],"c":[],"level":"Undergrad","offering":"Fall, Spring","units":"5-0-7 units. CALC II","aliases":[],"registrar":"m18a"},
+"18.02A":{"title":"Calculus","rule":"Calculus I (GIR)","p":[["18.01"]],"c":[],"level":"Undergrad","offering":"Fall, IAP, Spring","units":"5-0-7 units. CALC II","aliases":[],"registrar":"m18a"},
+"18.022":{"title":"Calculus","rule":"Calculus I (GIR)","p":[["18.01"]],"c":[],"level":"Undergrad","offering":"Fall","units":"5-0-7 units. CALC II","aliases":[],"registrar":"m18a"},
+"18.03":{"title":"Differential Equations","rule":"None. Coreq: Calculus II (GIR)","p":[],"c":[["18.02"]],"level":"Undergrad","offering":"Fall, Spring","units":"5-0-7 units. REST","aliases":[],"registrar":"m18a"},
+"18.031":{"title":"System Functions and the Laplace Transform","rule":"None. Coreq: 18.03","p":[],"c":[["18.03"]],"level":"Undergrad","offering":"IAP","units":"1-0-2 units","aliases":[],"registrar":"m18a"},
+"18.032":{"title":"Differential Equations","rule":"None. Coreq: Calculus II (GIR)","p":[],"c":[["18.02"]],"level":"Undergrad","offering":"Spring","units":"5-0-7 units. REST","aliases":[],"registrar":"m18a"},
+"18.04":{"title":"Complex Variables with Applications","rule":"Calculus II (GIR) and (18.03 or 18.032)","p":[["18.02"],["18.03","18.032"]],"c":[],"level":"Undergrad","offering":"Spring","units":"4-0-8 units","aliases":[],"registrar":"m18a"},
+"18.05":{"title":"Introduction to Probability and Statistics","rule":"Calculus II (GIR)","p":[["18.02"]],"c":[],"level":"Undergrad","offering":"Spring","units":"4-0-8 units. REST","aliases":[],"registrar":"m18a"},
+"18.06":{"title":"Linear Algebra","rule":"Calculus II (GIR)","p":[["18.02"]],"c":[],"level":"Undergrad","offering":"Spring","units":"4-0-8 units. REST","aliases":[],"registrar":"m18a"},
+"18.C06J":{"title":"Linear Algebra and Optimization","rule":"Calculus II (GIR)","p":[["18.02"]],"c":[],"level":"Undergrad","offering":"Fall","units":"5-0-7 units. REST","aliases":["6.C06J"],"registrar":"m18a"},
+"18.062J":{"title":"Mathematics for Computer Science","rule":"Calculus I (GIR)","p":[["18.01"]],"c":[],"level":"Undergrad","offering":"Fall, Spring","units":"5-0-7 units. REST","aliases":[],"registrar":"m18a"},
+"18.063":{"title":"Matrix Calculus for Machine Learning and Beyond","rule":"Calculus II (GIR) and 18.06","p":[["18.02"],["18.06"]],"c":[],"level":"Undergrad","offering":"IAP","units":"1-0-2 units","aliases":[],"registrar":"m18a"},
+"18.065":{"title":"Matrix Methods in Data Analysis, Signal Processing, and Machine Learning","rule":"18.06","p":[["18.06"]],"c":[],"level":"Undergrad","offering":"Not offered academic year 2026-2027","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.0651":{"title":"Matrix Methods in Data Analysis, Signal Processing, and Machine Learning","rule":"18.06","p":[["18.06"]],"c":[],"level":"Graduate","offering":"Not offered academic year 2026-2027","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.075":{"title":"Methods for Scientists and Engineers","rule":"Calculus II (GIR) and 18.03","p":[["18.02"],["18.03"]],"c":[],"level":"Undergrad","offering":"Not offered regularly; consult department","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.0751":{"title":"Methods for Scientists and Engineers","rule":"Calculus II (GIR) and 18.03","p":[["18.02"],["18.03"]],"c":[],"level":"Graduate","offering":"Not offered regularly; consult department","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.085":{"title":"Computational Science and Engineering I","rule":"Calculus II (GIR) and (18.03 or 18.032)","p":[["18.02"],["18.03","18.032"]],"c":[],"level":"Undergrad","offering":"Fall, Summer","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.0851":{"title":"Computational Science and Engineering I","rule":"Calculus II (GIR) and (18.03 or 18.032)","p":[["18.02"],["18.03","18.032"]],"c":[],"level":"Graduate","offering":"Fall, Summer","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.086":{"title":"Computational Science and Engineering II","rule":"Calculus II (GIR) and (18.03 or 18.032)","p":[["18.02"],["18.03","18.032"]],"c":[],"level":"Undergrad","offering":"Not offered regularly; consult department","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.0861":{"title":"Computational Science and Engineering II","rule":"Calculus II (GIR) and (18.03 or 18.032)","p":[["18.02"],["18.03","18.032"]],"c":[],"level":"Graduate","offering":"Not offered regularly; consult department","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.089":{"title":"Review of Mathematics","rule":"Permission of instructor","p":[["Permission of instructor"]],"c":[],"level":"Graduate","offering":"Summer","units":"5-0-7 units","aliases":[],"registrar":"m18a"},
+"18.090":{"title":"Introduction to Mathematical Reasoning","rule":"None. Coreq: Calculus II (GIR)","p":[],"c":[["18.02"]],"level":"Undergrad","offering":"Fall","units":"3-0-9 units. REST","aliases":[],"registrar":"m18a"},
+"18.091":{"title":"Introduction to Metric Spaces","rule":"18.100A","p":[["18.100A"]],"c":[],"level":"Undergrad","offering":"IAP","units":"1-0-2 units","aliases":[],"registrar":"m18a"},
+"18.094J":{"title":"Teaching College-Level Science and Engineering","rule":"None","p":[],"c":[],"level":"Graduate","offering":"Not offered academic year 2026-2027","units":"2-0-2 units","aliases":["1.95J","5.95J","7.59J","8.395J"],"registrar":"m18a"},
+"18.095":{"title":"Mathematics Lecture Series","rule":"Calculus I (GIR)","p":[["18.01"]],"c":[],"level":"Undergrad","offering":"IAP","units":"2-0-4 units","aliases":[],"registrar":"m18a"},
+"18.098":{"title":"Internship in Mathematics","rule":"Permission of instructor","p":[["Permission of instructor"]],"c":[],"level":"Undergrad","offering":"Fall, IAP, Summer","units":"Units arranged [P/D/F]","aliases":[],"registrar":"m18a"},
+"18.099":{"title":"Independent Study","rule":"Permission of instructor","p":[["Permission of instructor"]],"c":[],"level":"Undergrad","offering":"Fall, IAP, Spring, Summer","units":"Units arranged","aliases":[],"registrar":"m18a"},
+"18.1001":{"title":"Real Analysis","rule":"Calculus II (GIR)","p":[["18.02"]],"c":[],"level":"Graduate","offering":"Fall, Spring","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.1002":{"title":"Real Analysis","rule":"Calculus II (GIR)","p":[["18.02"]],"c":[],"level":"Graduate","offering":"Fall, Spring","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.100A":{"title":"Real Analysis","rule":"Calculus II (GIR)","p":[["18.02"]],"c":[],"level":"Undergrad","offering":"Fall, Spring","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.100B":{"title":"Real Analysis","rule":"Calculus II (GIR)","p":[["18.02"]],"c":[],"level":"Undergrad","offering":"Fall, Spring","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.100P":{"title":"Real Analysis","rule":"Calculus II (GIR)","p":[["18.02"]],"c":[],"level":"Undergrad","offering":"Spring","units":"4-0-11 units","aliases":[],"registrar":"m18a"},
+"18.100Q":{"title":"Real Analysis","rule":"Calculus II (GIR)","p":[["18.02"]],"c":[],"level":"Undergrad","offering":"Not offered academic year 2026-2027","units":"4-0-11 units","aliases":[],"registrar":"m18a"},
+"18.101":{"title":"Analysis and Manifolds","rule":"(18.06, 18.700, or 18.701) and (18.100A, 18.100B, 18.100P, or 18.100Q)","p":[["18.06","18.700","18.701"],["18.100A","18.100B","18.100P","18.100Q"]],"c":[],"level":"Undergrad","offering":"Not offered academic year 2026-2027","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.1011":{"title":"Analysis and Manifolds","rule":"(18.06, 18.700, or 18.701) and (18.100A, 18.100B, 18.100P, or 18.100Q)","p":[["18.06","18.700","18.701"],["18.100A","18.100B","18.100P","18.100Q"]],"c":[],"level":"Graduate","offering":"Not offered academic year 2026-2027","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.102":{"title":"Introduction to Functional Analysis","rule":"(18.06, 18.700, or 18.701) and (18.100A, 18.100B, 18.100P, or 18.100Q)","p":[["18.06","18.700","18.701"],["18.100A","18.100B","18.100P","18.100Q"]],"c":[],"level":"Undergrad","offering":"Spring","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.1021":{"title":"Introduction to Functional Analysis","rule":"(18.06, 18.700, or 18.701) and (18.100A, 18.100B, 18.100P, or 18.100Q)","p":[["18.06","18.700","18.701"],["18.100A","18.100B","18.100P","18.100Q"]],"c":[],"level":"Graduate","offering":"Spring","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.103":{"title":"Fourier Analysis: Theory and Applications","rule":"(18.06, 18.700, or 18.701) and (18.100A, 18.100B, 18.100P, or 18.100Q)","p":[["18.06","18.700","18.701"],["18.100A","18.100B","18.100P","18.100Q"]],"c":[],"level":"Undergrad","offering":"Not offered academic year 2026-2027","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.1031":{"title":"Fourier Analysis: Theory and Applications","rule":"(18.06, 18.700, or 18.701) and (18.100A, 18.100B, 18.100P, or 18.100Q)","p":[["18.06","18.700","18.701"],["18.100A","18.100B","18.100P","18.100Q"]],"c":[],"level":"Graduate","offering":"Not offered academic year 2026-2027","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.104":{"title":"Seminar in Analysis","rule":"18.100A, 18.100B, 18.100P, or 18.100Q","p":[["18.100A","18.100B","18.100P","18.100Q"]],"c":[],"level":"Undergrad","offering":"Fall","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.C25J":{"title":"Real World Computation with Julia","rule":"6.100A, 18.03, and 18.06","p":[["6.100A"],["18.03"],["18.06"]],"c":[],"level":"Undergrad","offering":"Fall","units":"3-0-9 units","aliases":["1.C25J","6.C25J","12.C25J","16.C25J","22.C25J"],"registrar":"m18b"},
+"18.112":{"title":"Functions of a Complex Variable","rule":"(18.06, 18.700, or 18.701) and (18.100A, 18.100B, 18.100P, or 18.100Q)","p":[["18.06","18.700","18.701"],["18.100A","18.100B","18.100P","18.100Q"]],"c":[],"level":"Undergrad","offering":"Fall","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.1121":{"title":"Functions of a Complex Variable","rule":"(18.06, 18.700, or 18.701) and (18.100A, 18.100B, 18.100P, or 18.100Q)","p":[["18.06","18.700","18.701"],["18.100A","18.100B","18.100P","18.100Q"]],"c":[],"level":"Graduate","offering":"Fall","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.116":{"title":"Riemann Surfaces","rule":"18.112","p":[["18.112"]],"c":[],"level":"Graduate","offering":"Not offered academic year 2026-2027","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.117":{"title":"Topics in Several Complex Variables","rule":"18.112 and 18.965","p":[["18.112"],["18.965"]],"c":[],"level":"Graduate","offering":"Not offered academic year 2026-2027","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.C20J":{"title":"Introduction to Computational Science and Engineering","rule":"6.100A; Coreq: 8.01 and 18.01","p":[["6.100A"]],"c":[["8.01"],["18.01"]],"level":"Undergrad","offering":"Fall, Spring","units":"2-0-4 units","aliases":["9.C20J","16.C20J","CSE.C20J"],"registrar":"m18b"},
+"18.118":{"title":"Topics in Analysis","rule":"Permission of instructor","p":[["Permission of instructor"]],"c":[],"level":"Graduate","offering":"Not offered academic year 2027-2028","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.125":{"title":"Measure Theory and Analysis","rule":"18.100A, 18.100B, 18.100P, or 18.100Q","p":[["18.100A","18.100B","18.100P","18.100Q"]],"c":[],"level":"Graduate","offering":"Not offered academic year 2026-2027","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.137":{"title":"Topics in Geometric Partial Differential Equations","rule":"Permission of instructor","p":[["Permission of instructor"]],"c":[],"level":"Graduate","offering":"Not offered academic year 2026-2027","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.152":{"title":"Introduction to Partial Differential Equations","rule":"(18.06, 18.700, or 18.701) and (18.100A, 18.100B, 18.100P, or 18.100Q)","p":[["18.06","18.700","18.701"],["18.100A","18.100B","18.100P","18.100Q"]],"c":[],"level":"Undergrad","offering":"Not offered academic year 2026-2027","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.1521":{"title":"Introduction to Partial Differential Equations","rule":"(18.06, 18.700, or 18.701) and (18.100A, 18.100B, 18.100P, or 18.100Q)","p":[["18.06","18.700","18.701"],["18.100A","18.100B","18.100P","18.100Q"]],"c":[],"level":"Graduate","offering":"Not offered academic year 2026-2027","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.155":{"title":"Differential Analysis I","rule":"18.102 or 18.103","p":[["18.102","18.103"]],"c":[],"level":"Graduate","offering":"Fall","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.156":{"title":"Differential Analysis II","rule":"18.155","p":[["18.155"]],"c":[],"level":"Graduate","offering":"Not offered academic year 2026-2027","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.157":{"title":"Introduction to Microlocal Analysis","rule":"18.155","p":[["18.155"]],"c":[],"level":"Graduate","offering":"Not offered academic year 2026-2027","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.158":{"title":"Topics in Differential Equations","rule":"18.157","p":[["18.157"]],"c":[],"level":"Graduate","offering":"Not offered academic year 2026-2027","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.199":{"title":"Graduate Analysis Seminar","rule":"Permission of instructor","p":[["Permission of instructor"]],"c":[],"level":"Graduate","offering":"Not offered academic year 2026-2027","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.200":{"title":"Principles of Discrete Applied Mathematics","rule":"None. Coreq: 18.06","p":[],"c":[["18.06"]],"level":"Undergrad","offering":"Spring","units":"4-0-11 units","aliases":[],"registrar":"m18a"},
+"18.200A":{"title":"Principles of Discrete Applied Mathematics","rule":"None. Coreq: 18.06","p":[],"c":[["18.06"]],"level":"Undergrad","offering":"Not offered regularly; consult department","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.204":{"title":"Undergraduate Seminar in Discrete Mathematics","rule":"((6.1200[J] or 18.200) and (18.06, 18.700, or 18.701)) or permission of instructor","p":[["6.1200J","18.200","permission of instructor"],["18.06","18.700","18.701","permission of instructor"]],"c":[],"level":"Undergrad","offering":"Fall, Spring","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.211":{"title":"Combinatorial Analysis","rule":"Calculus II (GIR) and (18.06, 18.700, or 18.701)","p":[["18.02"],["18.06","18.700","18.701"]],"c":[],"level":"Undergrad","offering":"Fall","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.212":{"title":"Algebraic Combinatorics","rule":"18.701 or 18.703","p":[["18.701","18.703"]],"c":[],"level":"Undergrad","offering":"Spring","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.217":{"title":"Combinatorial Theory","rule":"Permission of instructor","p":[["Permission of instructor"]],"c":[],"level":"Graduate","offering":"Fall","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.218":{"title":"Topics in Combinatorics","rule":"Permission of instructor","p":[["Permission of instructor"]],"c":[],"level":"Graduate","offering":"Spring","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.219":{"title":"Seminar in Combinatorics","rule":"Permission of instructor","p":[["Permission of instructor"]],"c":[],"level":"Graduate","offering":"Not offered regularly; consult department","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.225":{"title":"Graph Theory and Additive Combinatorics","rule":"((18.701 or 18.703) and (18.100A, 18.100B, 18.100P, or 18.100Q)) or permission of instructor","p":[["18.701","18.703","permission of instructor"],["18.100A","18.100B","18.100P","18.100Q","permission of instructor"]],"c":[],"level":"Graduate","offering":"Not offered academic year 2027-2028","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.226":{"title":"Probabilistic Methods in Combinatorics","rule":"(18.211, 18.600, and (18.100A, 18.100B, 18.100P, or 18.100Q)) or permission of instructor","p":[["18.211","permission of instructor"],["18.600","permission of instructor"],["18.100A","18.100B","18.100P","18.100Q","permission of instructor"]],"c":[],"level":"Graduate","offering":"Not offered academic year 2026-2027","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.300":{"title":"Principles of Continuum Applied Mathematics","rule":"Calculus II (GIR) and (18.03 or 18.032)","p":[["18.02"],["18.03","18.032"]],"c":[],"level":"Undergrad","offering":"Spring","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.303":{"title":"Linear Partial Differential Equations: Analysis and Numerics","rule":"18.06 or 18.700","p":[["18.06","18.700"]],"c":[],"level":"Undergrad","offering":"Not offered academic year 2026-2027","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.305":{"title":"Advanced Analytic Methods in Science and Engineering","rule":"18.04, 18.075, or 18.112","p":[["18.04","18.075","18.112"]],"c":[],"level":"Graduate","offering":"Fall","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.306":{"title":"Advanced Partial Differential Equations with Applications","rule":"(18.03 or 18.032) and (18.04, 18.075, or 18.112)","p":[["18.03","18.032"],["18.04","18.075","18.112"]],"c":[],"level":"Graduate","offering":"Not offered academic year 2026-2027","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.327":{"title":"Topics in Applied Mathematics","rule":"Permission of instructor","p":[["Permission of instructor"]],"c":[],"level":"Graduate","offering":"Not offered academic year 2026-2027","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.330":{"title":"Introduction to Numerical Analysis","rule":"Calculus II (GIR) and (18.03 or 18.032)","p":[["18.02"],["18.03","18.032"]],"c":[],"level":"Undergrad","offering":"Not offered regularly; consult department","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.C21":{"title":"Interdisciplinary Numerical Methods","rule":"18.03 and 18.06","p":[["18.03"],["18.06"]],"c":[],"level":"Undergrad","offering":"Spring","units":"2-0-4 units","aliases":[],"registrar":"m18a"},
+"18.C21A":{"title":"Numerical Methods for Partial Differential Equations","rule":"18.C21","p":[["18.C21"]],"c":[],"level":"Undergrad","offering":"Spring","units":"2-0-4 units","aliases":[],"registrar":"m18a"},
+"18.C21B":{"title":"Numerical Methods for Large-Scale Linear Algebra","rule":"18.C21","p":[["18.C21"]],"c":[],"level":"Undergrad","offering":"Spring","units":"2-0-4 units","aliases":[],"registrar":"m18a"},
+"18.C21C":{"title":"Parallel Numerical Methods","rule":"18.C21","p":[["18.C21"]],"c":[],"level":"Undergrad","offering":"Not offered academic year 2027-2028","units":"2-0-4 units","aliases":[],"registrar":"m18a"},
+"18.335J":{"title":"Introduction to Numerical Methods","rule":"18.06, 18.700, or 18.701","p":[["18.06","18.700","18.701"]],"c":[],"level":"Graduate","offering":"Not offered academic year 2027-2028","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.336J":{"title":"Fast Methods for Partial Differential and Integral Equations","rule":"6.7300[J], 16.920[J], 18.085, 18.335[J], or permission of instructor","p":[["6.7300J","16.920J","18.085","18.335J","permission of instructor"]],"c":[],"level":"Graduate","offering":"Spring","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.337J":{"title":"Parallel Computing and Scientific Machine Learning","rule":"18.06, 18.700, or 18.701","p":[["18.06","18.700","18.701"]],"c":[],"level":"Graduate","offering":"Not offered academic year 2027-2028","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.338":{"title":"Eigenvalues of Random Matrices","rule":"18.701 or permission of instructor","p":[["18.701","permission of instructor"]],"c":[],"level":"Graduate","offering":"Spring","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.352J":{"title":"Nonlinear Dynamics: The Natural Environment","rule":"Calculus II (GIR) and Physics I (GIR); Coreq: 18.03","p":[["18.02"],["8.01"]],"c":[["18.03"]],"level":"Undergrad","offering":"Not offered regularly; consult department","units":"3-0-9 units","aliases":["12.009J"],"registrar":"m18a"},
+"18.353J":{"title":"Nonlinear Dynamics: Chaos","rule":"Physics II (GIR) and (18.03 or 18.032)","p":[["8.02"],["18.03","18.032"]],"c":[],"level":"Undergrad","offering":"Fall","units":"3-0-9 units","aliases":["2.050J","12.006J"],"registrar":"m18a"},
+"18.354J":{"title":"Nonlinear Dynamics: Continuum Systems","rule":"Physics II (GIR) and (18.03 or 18.032)","p":[["8.02"],["18.03","18.032"]],"c":[],"level":"Undergrad","offering":"Spring","units":"3-0-9 units","aliases":["1.062J","12.207J"],"registrar":"m18a"},
+"18.3541":{"title":"Nonlinear Dynamics: Continuum Systems","rule":"Physics II (GIR) and (18.03 or 18.032)","p":[["8.02"],["18.03","18.032"]],"c":[],"level":"Graduate","offering":"Spring","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.355":{"title":"Fluid Mechanics","rule":"2.25, 12.800, or 18.354[J]","p":[["2.25","12.800","18.354J"]],"c":[],"level":"Graduate","offering":"Not offered academic year 2026-2027","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.357":{"title":"Interfacial Phenomena","rule":"2.25, 12.800, 18.354[J], 18.355, or permission of instructor","p":[["2.25","12.800","18.354J","18.355","permission of instructor"]],"c":[],"level":"Graduate","offering":"Not offered academic year 2026-2027","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.358J":{"title":"Nonlinear Dynamics and Turbulence","rule":"1.060A","p":[["1.060A"]],"c":[],"level":"Graduate","offering":"Not offered academic year 2026-2027","units":"3-2-7 units","aliases":["1.686J","2.033J"],"registrar":"m18a"},
+"18.367":{"title":"Waves and Imaging","rule":"Permission of instructor","p":[["Permission of instructor"]],"c":[],"level":"Graduate","offering":"Not offered academic year 2026-2027","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.369J":{"title":"Mathematical Methods in Nanophotonics","rule":"8.07, 18.303, or permission of instructor","p":[["8.07","18.303","permission of instructor"]],"c":[],"level":"Graduate","offering":"Not offered academic year 2026-2027","units":"3-0-9 units","aliases":["8.315J"],"registrar":"m18a"},
+"18.376J":{"title":"Wave Propagation","rule":"2.003[J] and 18.075","p":[["2.003J"],["18.075"]],"c":[],"level":"Graduate","offering":"Not offered regularly; consult department","units":"3-0-9 units","aliases":["1.138J","2.062J"],"registrar":"m18a"},
+"18.377J":{"title":"Nonlinear Dynamics and Waves","rule":"Permission of instructor","p":[["Permission of instructor"]],"c":[],"level":"Graduate","offering":"Spring","units":"3-0-9 units","aliases":["1.685J","2.034J"],"registrar":"m18a"},
+"18.384":{"title":"Undergraduate Seminar in Physical Mathematics","rule":"12.006[J], 18.300, 18.354[J], or permission of instructor","p":[["12.006J","18.300","18.354J","permission of instructor"]],"c":[],"level":"Undergrad","offering":"Spring","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.385J":{"title":"Nonlinear Dynamics and Chaos","rule":"18.03 or 18.032","p":[["18.03","18.032"]],"c":[],"level":"Graduate","offering":"Not offered academic year 2027-2028","units":"3-0-9 units","aliases":["2.036J"],"registrar":"m18a"},
+"18.400J":{"title":"Computability and Complexity Theory","rule":"(6.1200[J] and 6.1210) or permission of instructor","p":[["6.1200J","permission of instructor"],["6.1210","permission of instructor"]],"c":[],"level":"Undergrad","offering":"Spring","units":"4-0-8 units","aliases":[],"registrar":"m18a"},
+"18.404":{"title":"Theory of Computation","rule":"6.1200[J] or 18.200","p":[["6.1200J","18.200"]],"c":[],"level":"Undergrad","offering":"Fall","units":"4-0-8 units","aliases":[],"registrar":"m18a"},
+"18.4041J":{"title":"Theory of Computation","rule":"6.1200[J] or 18.200","p":[["6.1200J","18.200"]],"c":[],"level":"Graduate","offering":"Fall","units":"4-0-8 units","aliases":[],"registrar":"m18a"},
+"18.405J":{"title":"Advanced Complexity Theory","rule":"18.404","p":[["18.404"]],"c":[],"level":"Graduate","offering":"Spring","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.408":{"title":"Topics in Theoretical Computer Science","rule":"Permission of instructor","p":[["Permission of instructor"]],"c":[],"level":"Graduate","offering":"Not offered academic year 2027-2028","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.410J":{"title":"Design and Analysis of Algorithms","rule":"6.1200[J] and 6.1210","p":[["6.1200J"],["6.1210"]],"c":[],"level":"Undergrad","offering":"Fall, Spring","units":"4-0-8 units","aliases":[],"registrar":"m18a"},
+"18.413":{"title":"Introduction to Computational Molecular Biology","rule":"6.1210 or permission of instructor","p":[["6.1210","permission of instructor"]],"c":[],"level":"Undergrad","offering":"Not offered academic year 2026-2027","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.415J":{"title":"Advanced Algorithms","rule":"6.1220[J] and (6.1200[J], 6.3700, or 18.600)","p":[["6.1220J"],["6.1200J","6.3700","18.600"]],"c":[],"level":"Graduate","offering":"Fall","units":"5-0-10 units","aliases":[],"registrar":"m18a"},
+"18.416J":{"title":"Randomized Algorithms","rule":"(6.1200[J] or 6.3700) and (6.1220[J] or 6.5210[J])","p":[["6.1200J","6.3700"],["6.1220J","6.5210J"]],"c":[],"level":"Graduate","offering":"Not offered academic year 2026-2027","units":"5-0-7 units","aliases":[],"registrar":"m18a"},
+"18.417":{"title":"Introduction to Computational Molecular Biology","rule":"6.1210 or permission of instructor","p":[["6.1210","permission of instructor"]],"c":[],"level":"Graduate","offering":"Not offered academic year 2026-2027","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.418J":{"title":"Topics in Computational Molecular Biology","rule":"6.8701[J], 18.417, or permission of instructor","p":[["6.8701J","18.417","permission of instructor"]],"c":[],"level":"Graduate","offering":"Not offered academic year 2026-2027","units":"3-0-9 units","aliases":["HST.504J"],"registrar":"m18a"},
+"18.419J":{"title":"Computational Systems Biology: Deep Learning in the Life Sciences","rule":"Biology (GIR) and (6.3700 or 18.600)","p":[["Biology (GIR)"],["6.3700","18.600"]],"c":[],"level":"Graduate","offering":"Spring","units":"3-0-9 units","aliases":["HST.506J"],"registrar":"m18a"},
+"18.424":{"title":"Seminar in Information Theory","rule":"(6.3700, 18.05, or 18.600) and (18.06, 18.700, or 18.701)","p":[["6.3700","18.05","18.600"],["18.06","18.700","18.701"]],"c":[],"level":"Undergrad","offering":"Fall","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.425J":{"title":"Foundations of Cryptography","rule":"6.1220[J], 6.1400[J], or 18.4041[J]","p":[["6.1220J","6.1400J","18.4041J"]],"c":[],"level":"Graduate","offering":"Fall","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.434":{"title":"Seminar in Theoretical Computer Science","rule":"6.1220[J]","p":[["6.1220J"]],"c":[],"level":"Undergrad","offering":"Spring","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.435J":{"title":"Quantum Computation","rule":"8.05, 18.06, 18.700, 18.701, or 18.C06[J]","p":[["8.05","18.06","18.700","18.701","18.C06J"]],"c":[],"level":"Graduate","offering":"Fall","units":"3-0-9 units","aliases":["2.111J","8.370J"],"registrar":"m18a"},
+"18.436J":{"title":"Quantum Information Science","rule":"18.435[J]","p":[["18.435J"]],"c":[],"level":"Graduate","offering":"Spring","units":"3-0-9 units","aliases":["8.371J"],"registrar":"m18a"},
+"18.437J":{"title":"Distributed Algorithms","rule":"6.1220[J]","p":[["6.1220J"]],"c":[],"level":"Graduate","offering":"Not offered academic year 2026-2027","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.438J":{"title":"Quantum Information Science III","rule":"8.371[J]","p":[["8.371J"]],"c":[],"level":"Graduate","offering":"Not offered academic year 2027-2028","units":"3-0-9 units","aliases":["8.372J"],"registrar":"m18a"},
+"18.453":{"title":"Combinatorial Optimization","rule":"18.06, 18.700, or 18.701","p":[["18.06","18.700","18.701"]],"c":[],"level":"Undergrad","offering":"Not offered academic year 2026-2027","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.4531":{"title":"Combinatorial Optimization","rule":"18.06, 18.700, or 18.701","p":[["18.06","18.700","18.701"]],"c":[],"level":"Graduate","offering":"Not offered academic year 2026-2027","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.455":{"title":"Advanced Combinatorial Optimization","rule":"18.453 or permission of instructor","p":[["18.453","permission of instructor"]],"c":[],"level":"Graduate","offering":"Not offered academic year 2026-2027","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.456J":{"title":"Algebraic Techniques and Semidefinite Optimization","rule":"6.7210[J] or 15.093","p":[["6.7210J","15.093"]],"c":[],"level":"Graduate","offering":"Not offered academic year 2026-2027","units":"3-0-9 units","aliases":[],"registrar":"m18a"},
+"18.504":{"title":"Seminar in Logic","rule":"(18.06, 18.510, 18.700, or 18.701) and (18.100A, 18.100B, 18.100P, or 18.100Q)","p":[["18.06","18.510","18.700","18.701"],["18.100A","18.100B","18.100P","18.100Q"]],"c":[],"level":"Undergrad","offering":"Not offered academic year 2026-2027","units":"3-0-9 units","aliases":[],"registrar":"m18b"},
+"18.510":{"title":"Introduction to Mathematical Logic and Set Theory","rule":"None","p":[],"c":[],"level":"Undergrad","offering":"Not offered academic year 2026-2027","units":"3-0-9 units","aliases":[],"registrar":"m18b"},
+"18.515":{"title":"Mathematical Logic","rule":"Permission of instructor","p":[["Permission of instructor"]],"c":[],"level":"Graduate","offering":"Not offered academic year 2027-2028","units":"3-0-9 units","aliases":[],"registrar":"m18b"},
+"18.600":{"title":"Probability and Random Variables","rule":"Calculus II (GIR)","p":[["18.02"]],"c":[],"level":"Undergrad","offering":"Fall, Spring","units":"4-0-8 units. REST","aliases":[],"registrar":"m18b"},
+"18.604":{"title":"Seminar In Probability Theory","rule":"18.05 or 18.600","p":[["18.05","18.600"]],"c":[],"level":"Undergrad","offering":"Fall","units":"3-0-9 units","aliases":[],"registrar":"m18b"},
+"18.615":{"title":"Introduction to Stochastic Processes","rule":"6.3700 or 18.600","p":[["6.3700","18.600"]],"c":[],"level":"Graduate","offering":"Fall","units":"3-0-9 units","aliases":[],"registrar":"m18b"},
+"18.619J":{"title":"Discrete Probability and Stochastic Processes","rule":"6.3702, 6.7700[J], 18.100A, 18.100B, or 18.100Q","p":[["6.3702","6.7700J","18.100A","18.100B","18.100Q"]],"c":[],"level":"Graduate","offering":"Spring","units":"3-0-9 units","aliases":["15.070J"],"registrar":"m18b"},
+"18.642":{"title":"Topics in Mathematics with Applications in Finance","rule":"18.03, 18.06, and (18.05 or 18.600)","p":[["18.03"],["18.06"],["18.05","18.600"]],"c":[],"level":"Undergrad","offering":"Fall","units":"3-0-9 units","aliases":[],"registrar":"m18b"},
+"18.650J":{"title":"Fundamentals of Statistics","rule":"6.3700 or 18.600","p":[["6.3700","18.600"]],"c":[],"level":"Undergrad","offering":"Fall, Spring","units":"4-0-8 units","aliases":["IDS.014J"],"registrar":"m18b"},
+"18.6501":{"title":"Fundamentals of Statistics","rule":"6.3700 or 18.600","p":[["6.3700","18.600"]],"c":[],"level":"Graduate","offering":"Fall, Spring","units":"4-0-8 units","aliases":[],"registrar":"m18b"},
+"18.655":{"title":"Mathematical Statistics","rule":"(18.650[J] and (18.100A, 18.100A, 18.100P, or 18.100Q)) or permission of instructor","p":[["18.650J","permission of instructor"],["18.100A","18.100P","18.100Q","permission of instructor"]],"c":[],"level":"Graduate","offering":"Spring","units":"3-0-9 units","aliases":[],"registrar":"m18b"},
+"18.656J":{"title":"Mathematical Statistics: a Non-Asymptotic Approach","rule":"(6.7700[J], 18.06, and 18.6501) or permission of instructor","p":[["6.7700J","permission of instructor"],["18.06","permission of instructor"],["18.6501","permission of instructor"]],"c":[],"level":"Graduate","offering":"Spring","units":"3-0-9 units","aliases":["9.521J","IDS.160J"],"registrar":"m18b"},
+"18.657":{"title":"Topics in Statistics","rule":"Permission of instructor","p":[["Permission of instructor"]],"c":[],"level":"Graduate","offering":"Not offered academic year 2027-2028","units":"3-0-9 units","aliases":[],"registrar":"m18b"},
+"18.675":{"title":"Theory of Probability","rule":"18.100A, 18.100B, 18.100P, or 18.100Q","p":[["18.100A","18.100B","18.100P","18.100Q"]],"c":[],"level":"Graduate","offering":"Fall","units":"3-0-9 units","aliases":[],"registrar":"m18b"},
+"18.676":{"title":"Stochastic Calculus","rule":"18.675","p":[["18.675"]],"c":[],"level":"Graduate","offering":"Spring","units":"3-0-9 units","aliases":[],"registrar":"m18b"},
+"18.677":{"title":"Topics in Stochastic Processes","rule":"18.675","p":[["18.675"]],"c":[],"level":"Graduate","offering":"Not offered academic year 2026-2027","units":"3-0-9 units","aliases":[],"registrar":"m18b"},
+"18.700":{"title":"Linear Algebra","rule":"Calculus II (GIR)","p":[["18.02"]],"c":[],"level":"Undergrad","offering":"Fall","units":"3-0-9 units. REST","aliases":[],"registrar":"m18b"},
+"18.701":{"title":"Algebra I","rule":"18.100A, 18.100B, 18.100P, 18.100Q, 18.090, or permission of instructor","p":[["18.100A","18.100B","18.100P","18.100Q","18.090","permission of instructor"]],"c":[],"level":"Undergrad","offering":"Fall","units":"3-0-9 units","aliases":[],"registrar":"m18b"},
+"18.702":{"title":"Algebra II","rule":"18.701","p":[["18.701"]],"c":[],"level":"Undergrad","offering":"Spring","units":"3-0-9 units","aliases":[],"registrar":"m18b"},
+"18.703":{"title":"Modern Algebra","rule":"Calculus II (GIR)","p":[["18.02"]],"c":[],"level":"Undergrad","offering":"Spring","units":"3-0-9 units","aliases":[],"registrar":"m18b"},
+"18.704":{"title":"Seminar in Algebra","rule":"18.701, (18.06 and 18.703), or (18.700 and 18.703)","p":[["18.701","18.06","18.700"],["18.701","18.06","18.703"],["18.701","18.703","18.700"],["18.701","18.703"]],"c":[],"level":"Undergrad","offering":"Fall","units":"3-0-9 units","aliases":[],"registrar":"m18b"},
+"18.705":{"title":"Commutative Algebra","rule":"18.702","p":[["18.702"]],"c":[],"level":"Graduate","offering":"Fall","units":"3-0-9 units","aliases":[],"registrar":"m18b"},
+"18.706":{"title":"Noncommutative Algebra","rule":"18.702","p":[["18.702"]],"c":[],"level":"Graduate","offering":"Not offered academic year 2026-2027","units":"3-0-9 units","aliases":[],"registrar":"m18b"},
+"18.708":{"title":"Topics in Algebra","rule":"18.705","p":[["18.705"]],"c":[],"level":"Graduate","offering":"Not offered academic year 2026-2027","units":"3-0-9 units","aliases":[],"registrar":"m18b"},
+"18.710":{"title":"Applied Abstract Algebra","rule":"18.06 or 18.700","p":[["18.06","18.700"]],"c":[],"level":"Undergrad","offering":"Spring","units":"3-0-9 units","aliases":[],"registrar":"m18b"},
+"18.715":{"title":"Introduction to Representation Theory","rule":"18.702 or 18.703","p":[["18.702","18.703"]],"c":[],"level":"Graduate","offering":"Not offered academic year 2027-2028","units":"3-0-9 units","aliases":[],"registrar":"m18b"},
+"18.721":{"title":"Introduction to Algebraic Geometry","rule":"18.702 and 18.901","p":[["18.702"],["18.901"]],"c":[],"level":"Undergrad","offering":"Spring","units":"3-0-9 units","aliases":[],"registrar":"m18b"},
+"18.725":{"title":"Algebraic Geometry I","rule":"None. Coreq: 18.705","p":[],"c":[["18.705"]],"level":"Graduate","offering":"Fall","units":"3-0-9 units","aliases":[],"registrar":"m18b"},
+"18.726":{"title":"Algebraic Geometry II","rule":"18.725","p":[["18.725"]],"c":[],"level":"Graduate","offering":"Spring","units":"3-0-9 units","aliases":[],"registrar":"m18b"},
+"18.727":{"title":"Topics in Algebraic Geometry","rule":"18.725","p":[["18.725"]],"c":[],"level":"Graduate","offering":"Not offered academic year 2026-2027","units":"3-0-9 units","aliases":[],"registrar":"m18b"},
+"18.737":{"title":"Algebraic Groups","rule":"18.705","p":[["18.705"]],"c":[],"level":"Graduate","offering":"Not offered academic year 2027-2028","units":"3-0-9 units","aliases":[],"registrar":"m18b"},
+"18.745":{"title":"Lie Groups and Lie Algebras I","rule":"(18.701 or 18.703) and (18.100A, 18.100B, 18.100P, or 18.100Q)","p":[["18.701","18.703"],["18.100A","18.100B","18.100P","18.100Q"]],"c":[],"level":"Graduate","offering":"Fall","units":"3-0-9 units","aliases":[],"registrar":"m18b"},
+"18.747":{"title":"Infinite-dimensional Lie Algebras","rule":"18.745","p":[["18.745"]],"c":[],"level":"Graduate","offering":"Not offered academic year 2026-2027","units":"3-0-9 units","aliases":[],"registrar":"m18b"},
+"18.748":{"title":"Topics in Lie Theory","rule":"Permission of instructor","p":[["Permission of instructor"]],"c":[],"level":"Graduate","offering":"Not offered academic year 2026-2027","units":"3-0-9 units","aliases":[],"registrar":"m18b"},
+"18.755":{"title":"Lie Groups and Lie Algebras II","rule":"18.745 or permission of instructor","p":[["18.745","permission of instructor"]],"c":[],"level":"Graduate","offering":"Not offered academic year 2026-2027","units":"3-0-9 units","aliases":[],"registrar":"m18b"},
+"18.757":{"title":"Representations of Lie Groups","rule":"18.745 or 18.755","p":[["18.745","18.755"]],"c":[],"level":"Graduate","offering":"Not offered academic year 2026-2027","units":"3-0-9 units","aliases":[],"registrar":"m18b"},
+"18.758":{"title":"Methods of Representation Theory","rule":"18.745 and (18.737 or 18.755)","p":[["18.745"],["18.737","18.755"]],"c":[],"level":"Graduate","offering":"Not offered academic year 2026-2027","units":"3-0-9 units","aliases":[],"registrar":"m18b"},
+"18.781":{"title":"Theory of Numbers","rule":"None","p":[],"c":[],"level":"Undergrad","offering":"Spring","units":"3-0-9 units","aliases":[],"registrar":"m18b"},
+"18.782":{"title":"Introduction to Arithmetic Geometry","rule":"18.702","p":[["18.702"]],"c":[],"level":"Undergrad","offering":"Not offered academic year 2026-2027","units":"3-0-9 units","aliases":[],"registrar":"m18b"},
+"18.783":{"title":"Elliptic Curves","rule":"18.702, 18.703, or permission of instructor","p":[["18.702","18.703","permission of instructor"]],"c":[],"level":"Undergrad","offering":"Not offered academic year 2026-2027","units":"3-0-9 units","aliases":[],"registrar":"m18b"},
+"18.7831":{"title":"Elliptic Curves","rule":"18.702, 18.703, or permission of instructor","p":[["18.702","18.703","permission of instructor"]],"c":[],"level":"Graduate","offering":"Not offered academic year 2026-2027","units":"3-0-9 units","aliases":[],"registrar":"m18b"},
+"18.784":{"title":"Seminar in Number Theory","rule":"18.701 or (18.703 and (18.06 or 18.700))","p":[["18.701","18.703"],["18.701","18.06","18.700"]],"c":[],"level":"Undergrad","offering":"Spring","units":"3-0-9 units","aliases":[],"registrar":"m18b"},
+"18.785":{"title":"Number Theory I","rule":"None. Coreq: 18.705","p":[],"c":[["18.705"]],"level":"Graduate","offering":"Fall","units":"3-0-9 units","aliases":[],"registrar":"m18b"},
+"18.786":{"title":"Number Theory II","rule":"18.785","p":[["18.785"]],"c":[],"level":"Graduate","offering":"Spring","units":"3-0-9 units","aliases":[],"registrar":"m18b"},
+"18.787":{"title":"Topics in Number Theory","rule":"Permission of instructor","p":[["Permission of instructor"]],"c":[],"level":"Graduate","offering":"Not offered academic year 2026-2027","units":"3-0-9 units","aliases":[],"registrar":"m18b"},
+"18.821":{"title":"Project Laboratory in Mathematics","rule":"Two mathematics subjects numbered 18.100 or above","p":[["Two mathematics subjects numbered 18.100","above"]],"c":[],"level":"Undergrad","offering":"Fall, Spring","units":"3-6-3 units. Institute LAB","aliases":[],"registrar":"m18b"},
+"18.896J":{"title":"Leadership and Professional Strategies & Skills Training (LEAPS), Part I: Advancing Your Professional Strategies and Skills","rule":"None","p":[],"c":[],"level":"Graduate","offering":"Spring","units":"2-0-1 units","aliases":["5.961J","8.396J","9.980J","12.396J"],"registrar":"m18b"},
+"18.897J":{"title":"Leadership and Professional Strategies & Skills Training (LEAPS), Part II: Developing Your Leadership Competencies","rule":"None","p":[],"c":[],"level":"Graduate","offering":"Spring","units":"2-0-1 units","aliases":["5.962J","8.397J","9.981J","12.397J"],"registrar":"m18b"},
+"18.899":{"title":"Internship in Mathematics","rule":"None","p":[],"c":[],"level":"Graduate","offering":"Fall, Summer","units":"Units arranged [P/D/F]","aliases":[],"registrar":"m18b"},
+"18.900":{"title":"Geometry and Topology in the Plane","rule":"18.03 or 18.06","p":[["18.03","18.06"]],"c":[],"level":"Undergrad","offering":"Spring","units":"3-0-9 units","aliases":[],"registrar":"m18b"},
+"18.901":{"title":"Introduction to Topology","rule":"18.100A, 18.100B, 18.100P, 18.100Q, or permission of instructor","p":[["18.100A","18.100B","18.100P","18.100Q","permission of instructor"]],"c":[],"level":"Undergrad","offering":"Fall","units":"3-0-9 units","aliases":[],"registrar":"m18b"},
+"18.9011":{"title":"Introduction to Topology","rule":"18.100A, 18.100B, 18.100P, 18.100Q, or permission of instructor","p":[["18.100A","18.100B","18.100P","18.100Q","permission of instructor"]],"c":[],"level":"Graduate","offering":"Fall","units":"3-0-9 units","aliases":[],"registrar":"m18b"},
+"18.904":{"title":"Seminar in Topology","rule":"18.901","p":[["18.901"]],"c":[],"level":"Undergrad","offering":"Spring","units":"3-0-9 units","aliases":[],"registrar":"m18b"},
+"18.905":{"title":"Algebraic Topology I","rule":"18.901 and (18.701 or 18.703)","p":[["18.901"],["18.701","18.703"]],"c":[],"level":"Graduate","offering":"Spring","units":"3-0-9 units","aliases":[],"registrar":"m18b"},
+"18.906":{"title":"Homotopical Methods in Algebraic Topology","rule":"18.905","p":[["18.905"]],"c":[],"level":"Graduate","offering":"Not offered academic year 2026-2027","units":"3-0-9 units","aliases":[],"registrar":"m18b"},
+"18.916":{"title":"Geometric Methods in Algebraic Topology","rule":"18.905 and (18.101 or 18.965)","p":[["18.905"],["18.101","18.965"]],"c":[],"level":"Graduate","offering":"Not offered academic year 2027-2028","units":"12-0-0 units","aliases":[],"registrar":"m18b"},
+"18.917":{"title":"Topics in Algebraic Topology","rule":"18.906","p":[["18.906"]],"c":[],"level":"Graduate","offering":"Not offered academic year 2026-2027","units":"3-0-9 units","aliases":[],"registrar":"m18b"},
+"18.919":{"title":"Graduate Topology Seminar","rule":"18.906","p":[["18.906"]],"c":[],"level":"Graduate","offering":"Spring","units":"3-0-9 units","aliases":[],"registrar":"m18b"},
+"18.937":{"title":"Topics in Geometric Topology","rule":"Permission of instructor","p":[["Permission of instructor"]],"c":[],"level":"Graduate","offering":"Not offered academic year 2027-2028","units":"3-0-9 units","aliases":[],"registrar":"m18b"},
+"18.950":{"title":"Differential Geometry","rule":"(18.06, 18.700, or 18.701) and (18.100A, 18.100B, 18.100P, or 18.100Q)","p":[["18.06","18.700","18.701"],["18.100A","18.100B","18.100P","18.100Q"]],"c":[],"level":"Undergrad","offering":"Fall","units":"3-0-9 units","aliases":[],"registrar":"m18b"},
+"18.9501":{"title":"Differential Geometry","rule":"(18.06, 18.700, or 18.701) and (18.100A, 18.100B, 18.100P, or 18.100Q)","p":[["18.06","18.700","18.701"],["18.100A","18.100B","18.100P","18.100Q"]],"c":[],"level":"Graduate","offering":"Fall","units":"3-0-9 units","aliases":[],"registrar":"m18b"},
+"18.952":{"title":"Theory of Differential Forms","rule":"18.101 and (18.700 or 18.701)","p":[["18.101"],["18.700","18.701"]],"c":[],"level":"Undergrad","offering":"Not offered academic year 2026-2027","units":"3-0-9 units","aliases":[],"registrar":"m18b"},
+"18.965":{"title":"Geometry of Manifolds I","rule":"18.101, 18.950, or 18.952","p":[["18.101","18.950","18.952"]],"c":[],"level":"Graduate","offering":"Spring","units":"3-0-9 units","aliases":[],"registrar":"m18b"},
+"18.966":{"title":"Geometry of Manifolds II","rule":"18.965","p":[["18.965"]],"c":[],"level":"Graduate","offering":"Not offered academic year 2026-2027","units":"3-0-9 units","aliases":[],"registrar":"m18b"},
+"18.968":{"title":"Topics in Geometry","rule":"18.965","p":[["18.965"]],"c":[],"level":"Graduate","offering":"Not offered academic year 2026-2027","units":"3-0-9 units","aliases":[],"registrar":"m18b"},
+"18.994":{"title":"Seminar in Geometry","rule":"(18.06, 18.700, or 18.701) and (18.100A, 18.100B, 18.100P, or 18.100Q)","p":[["18.06","18.700","18.701"],["18.100A","18.100B","18.100P","18.100Q"]],"c":[],"level":"Undergrad","offering":"Not offered academic year 2026-2027","units":"3-0-9 units","aliases":[],"registrar":"m18b"},
+"18.999":{"title":"Research in Mathematics","rule":"Permission of instructor","p":[["Permission of instructor"]],"c":[],"level":"Graduate","offering":"Fall, IAP, Spring, Summer","units":"Units arranged","aliases":[],"registrar":"m18b"},
+"18.UR":{"title":"Undergraduate Research","rule":"Permission of instructor","p":[["Permission of instructor"]],"c":[],"level":"Undergrad","offering":"Fall, IAP, Spring, Summer","units":"Units arranged [P/D/F]","aliases":[],"registrar":"m18b"},
+"18.TAC":{"title":"Classroom Teaching in Mathematics","rule":"None","p":[],"c":[],"level":"Graduate","offering":"Fall, IAP, Spring","units":"12-0-0 units","aliases":[],"registrar":"m18b"},
+"18.THG":{"title":"Graduate Thesis","rule":"Permission of instructor","p":[["Permission of instructor"]],"c":[],"level":"Graduate","offering":"Fall, IAP, Spring, Summer","units":"Units arranged","aliases":[],"registrar":"m18b"},
+"18.S001":{"title":"Special Subject in Mathematics","rule":"None","p":[],"c":[],"level":"Undergrad","offering":"Not offered academic year 2026-2027","units":"5-0-7 units","aliases":[],"registrar":"m18b"},
+"18.S096":{"title":"Special Subject in Mathematics","rule":"Permission of instructor","p":[["Permission of instructor"]],"c":[],"level":"Undergrad","offering":"IAP","units":"Units arranged","aliases":[],"registrar":"m18b"},
+"18.S097":{"title":"Special Subject in Mathematics","rule":"Permission of instructor","p":[["Permission of instructor"]],"c":[],"level":"Undergrad","offering":"IAP","units":"Units arranged","aliases":[],"registrar":"m18b"},
+"18.S190":{"title":"Special Subject in Mathematics","rule":"Permission of instructor","p":[["Permission of instructor"]],"c":[],"level":"Undergrad","offering":"IAP","units":"Units arranged","aliases":[],"registrar":"m18b"},
+"18.S191":{"title":"Special Subject in Mathematics","rule":"Permission of instructor","p":[["Permission of instructor"]],"c":[],"level":"Undergrad","offering":"Not offered academic year 2026-2027","units":"Units arranged","aliases":[],"registrar":"m18b"},
+"18.S192":{"title":"Special Subject in Mathematics","rule":"None","p":[],"c":[],"level":"Undergrad","offering":"Not offered regularly; consult department","units":"Units arranged","aliases":[],"registrar":"m18b"},
+"18.S995":{"title":"Special Subject in Mathematics","rule":"Permission of instructor","p":[["Permission of instructor"]],"c":[],"level":"Graduate","offering":"Fall, Spring","units":"Units arranged","aliases":[],"registrar":"m18b"},
+"18.S996":{"title":"Special Subject in Mathematics","rule":"Permission of instructor","p":[["Permission of instructor"]],"c":[],"level":"Graduate","offering":"Not offered academic year 2026-2027","units":"Units arranged","aliases":[],"registrar":"m18b"},
+"18.S997":{"title":"Special Subject in Mathematics","rule":"Permission of instructor","p":[["Permission of instructor"]],"c":[],"level":"Graduate","offering":"Not offered academic year 2026-2027","units":"Units arranged","aliases":[],"registrar":"m18b"},
+"18.S998":{"title":"Special Subject in Mathematics","rule":"Permission of instructor","p":[["Permission of instructor"]],"c":[],"level":"Graduate","offering":"Not offered academic year 2026-2027","units":"Units arranged","aliases":[],"registrar":"m18b"}
+};
+// End MIT catalog
+const plannedSubjects=new Set(N.map(n=>n.id));
+const baseNumber=id=>id.replace(/\[J\]$/, "J").replace(/J$/, "");
+const atlasIds=new Map(N.map(n=>[baseNumber(n.id),n.id]));
+for(const number of Object.keys(catalog)){
+  const base=baseNumber(number);
+  if(!atlasIds.has(base)) atlasIds.set(base,number);
+}
+for(const [number,record] of Object.entries(catalog)){
+  for(const alias of record.aliases) atlasIds.set(baseNumber(alias),atlasIds.get(baseNumber(number)));
+}
+const officialGroups=groups=>groups.map(group=>group.map(code=>atlasIds.get(baseNumber(code))||code));
+for(const [number,record] of Object.entries(catalog)){
+  const id=atlasIds.get(baseNumber(number));
+  let node=N.find(n=>n.id===id);
+  if(!node){
+    node={id,s:record.title,t:record.title,a:50,p:[],d:""};
+    N.push(node);
+  }
+  node.t=record.title;
+  node.catalog=record;
+  node.number=number;
+  node.grad=record.level==="Graduate";
+  // The department roadmaps include grouped versions of courses. Keep the
+  // curated dependencies for degree planning and use official ones in course views.
+  node.catalogP=officialGroups(record.p);
+  node.catalogC=officialGroups(record.c);
+  if(!plannedSubjects.has(id)){node.p=node.catalogP;node.c=node.catalogC;}
+}
 const M=Object.fromEntries(N.map(n=>[n.id,n]));
 
 // Study resources. o = OpenCourseWare course slug, u = other web page, b = standard textbook (no link).
 const RES={
+"18.063":[["o","18-s096-matrix-calculus-for-machine-learning-and-beyond-january-iap-2023","Matrix Calculus for Machine Learning and Beyond (18.S096)","IAP 2023"]],
 "18.01":[["o","18-01sc-single-variable-calculus-fall-2010","Single Variable Calculus, self-paced OCW Scholar version","Fall 2010"],["o","18-01-calculus-i-single-variable-calculus-fall-2020","Calculus I: Single Variable Calculus","Fall 2020"],["o","res-18-001-calculus-fall-2023","Gilbert Strang's Calculus, free open textbook","2023"],["o","res-18-005-highlights-of-calculus-spring-2010","Highlights of Calculus, short videos by Strang","2010"]],
 "18.02":[["o","18-02sc-multivariable-calculus-fall-2010","Multivariable Calculus, self-paced OCW Scholar version","Fall 2010"],["o","18-02-multivariable-calculus-fall-2007","Multivariable Calculus, full lecture videos","Fall 2007"],["o","res-18-016-multivariable-calculus-recitation-notes-fall-2024","Multivariable Calculus Recitation Notes","2024"]],
 "8.02":[["o","8-02-physics-ii-electricity-and-magnetism-spring-2007","Physics II: Electricity and Magnetism","Spring 2007"]],
@@ -434,48 +665,118 @@ const RES={
 const resUrl=r=>r[0]==="o"?"https://ocw.mit.edu/courses/"+r[1]+"/":r[0]==="u"?r[1]:null;
 const primary=id=>(RES[id]||[]).find(r=>r[0]!=="b");
 
+// Archived editions matched by the course numbers in MIT Learn’s OCW index.
+const archiveEditions={
+"18.01":[["o","18-01-single-variable-calculus-fall-2005","Single Variable Calculus","Fall 2005"],["o","18-01-single-variable-calculus-fall-2006","Single Variable Calculus","Fall 2006"]],
+"18.02":[["o","18-02-multivariable-calculus-spring-2006","Multivariable Calculus","Spring 2006"]],
+"18.022":[["o","18-022-calculus-of-several-variables-fall-2010","Calculus of Several Variables","Fall 2010"]],
+"18.031":[["o","18-031-system-functions-and-the-laplace-transform-spring-2019","System Functions and the Laplace Transform","Spring 2019"]],
+"18.04":[["o","18-04-complex-variables-with-applications-fall-1999","Complex Variables with Applications","Fall 1999"]],
+"18.062J":[["o","6-042j-mathematics-for-computer-science-fall-2005","Mathematics for Computer Science","Fall 2005"],["o","6-042j-mathematics-for-computer-science-fall-2010","Mathematics for Computer Science","Fall 2010"]],
+"18.0651":[["o","18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018","Matrix Methods in Data Analysis, Signal Processing, and Machine Learning","Spring 2018"]],
+"18.075":[["o","18-075-advanced-calculus-for-engineers-fall-2004","Advanced Calculus for Engineers","Fall 2004"]],
+"18.085":[["o","18-085-computational-science-and-engineering-i-fall-2008","Computational Science and Engineering I","Fall 2008"],["o","18-085-computational-science-and-engineering-i-summer-2020","Computational Science and Engineering I","Summer 2020"]],
+"18.0851":[["o","18-085-computational-science-and-engineering-i-summer-2020","Computational Science and Engineering I","Summer 2020"]],
+"18.086":[["o","18-086-mathematical-methods-for-engineers-ii-spring-2006","Mathematical Methods for Engineers II","Spring 2006"]],
+"18.094J":[["o","5-95j-teaching-college-level-science-and-engineering-fall-2015","Teaching College-Level Science and Engineering","Fall 2015"]],
+"18.1001":[["o","18-100a-real-analysis-fall-2020","Real Analysis","Fall 2020"]],
+"18.1002":[["o","18-100b-real-analysis-spring-2025","Real Analysis","Spring 2025"]],
+"18.100A":[["o","18-100a-introduction-to-analysis-fall-2012","Introduction to Analysis","Fall 2012"],["o","18-100a-real-analysis-fall-2020","Real Analysis","Fall 2020"]],
+"18.100B":[["o","18-100b-analysis-i-fall-2010","Analysis I","Fall 2010"],["o","18-100b-real-analysis-spring-2025","Real Analysis","Spring 2025"]],
+"18.102":[["o","18-102-introduction-to-functional-analysis-spring-2009","Introduction to Functional Analysis","Spring 2009"]],
+"18.1021":[["o","18-102-introduction-to-functional-analysis-spring-2021","Introduction to Functional Analysis","Spring 2021"]],
+"18.117":[["o","18-117-topics-in-several-complex-variables-spring-2005","Topics in Several Complex Variables","Spring 2005"]],
+"18.152":[["o","18-152-introduction-to-partial-differential-equations-fall-2005","Introduction to Partial Differential Equations","Fall 2005"]],
+"18.156":[["o","18-156-differential-analysis-ii-partial-differential-equations-and-fourier-analysis-spring-2016","Differential Analysis II: Partial Differential Equations and Fourier Analysis","Spring 2016"],["o","18-156-differential-analysis-spring-2004","Differential Analysis","Spring 2004"],["o","18-156-projection-theory-spring-2025","Projection Theory","Spring 2025"]],
+"18.218":[["o","18-218-topics-in-combinatorics-analysis-of-boolean-functions-spring-2021","Topics in Combinatorics: Analysis of Boolean Functions","Spring 2021"]],
+"18.303":[["o","18-303-linear-partial-differential-equations-fall-2006","Linear Partial Differential Equations","Fall 2006"]],
+"18.327":[["o","18-327-wavelets-filter-banks-and-applications-spring-2003","Wavelets, Filter Banks and Applications","Spring 2003"]],
+"18.330":[["o","18-330-introduction-to-numerical-analysis-spring-2004","Introduction to Numerical Analysis","Spring 2004"]],
+"18.353J":[["o","12-006j-nonlinear-dynamics-chaos-fall-2022","Nonlinear Dynamics: Chaos","Fall 2022"]],
+"18.357":[["o","18-357-interfacial-phenomena-fall-2010","Interfacial Phenomena","Fall 2010"]],
+"18.369J":[["o","18-369-mathematical-methods-in-nanophotonics-spring-2008","Mathematical Methods in Nanophotonics","Spring 2008"]],
+"18.376J":[["o","2-062j-wave-propagation-spring-2017","Wave Propagation","Spring 2017"]],
+"18.377J":[["o","2-034j-nonlinear-dynamics-and-waves-spring-2007","Nonlinear Dynamics and Waves","Spring 2007"]],
+"18.385J":[["o","18-385j-nonlinear-dynamics-and-chaos-fall-2004","Nonlinear Dynamics and Chaos","Fall 2004"],["o","18-385j-nonlinear-dynamics-and-chaos-fall-2014","Nonlinear Dynamics and Chaos","Fall 2014"]],
+"18.4041J":[["o","18-404j-theory-of-computation-fall-2020","Theory of Computation","Fall 2020"]],
+"18.405J":[["o","18-405j-advanced-complexity-theory-spring-2016","Advanced Complexity Theory","Spring 2016"]],
+"18.408":[["o","18-408-topics-in-theoretical-computer-science-probabilistically-checkable-proofs-fall-2022","Topics in Theoretical Computer Science: Probabilistically Checkable Proofs","Fall 2022"]],
+"18.410J":[["o","6-046j-design-and-analysis-of-algorithms-spring-2012","Design and Analysis of Algorithms","Spring 2012"],["o","6-046j-introduction-to-algorithms-sma-5503-fall-2005","Introduction to Algorithms (SMA 5503)","Fall 2005"]],
+"18.415J":[["o","6-854j-advanced-algorithms-fall-2008","Advanced Algorithms","Fall 2008"]],
+"18.416J":[["o","6-856j-randomized-algorithms-fall-2002","Randomized Algorithms","Fall 2002"]],
+"18.437J":[["o","6-852j-distributed-algorithms-fall-2009","Distributed Algorithms","Fall 2009"]],
+"18.6501":[["o","18-650-statistics-for-applications-fall-2016","Statistics for Applications ","Fall 2016"]],
+"18.725":[["o","18-725-algebraic-geometry-fall-2003","Algebraic Geometry","Fall 2003"]],
+"18.726":[["o","18-726-algebraic-geometry-spring-2009","Algebraic Geometry","Spring 2009"]],
+"18.727":[["o","18-727-topics-in-algebraic-geometry-algebraic-surfaces-spring-2008","Topics in Algebraic Geometry: Algebraic Surfaces","Spring 2008"],["o","18-727-topics-in-algebraic-geometry-intersection-theory-on-moduli-spaces-spring-2006","Topics in Algebraic Geometry: Intersection Theory on Moduli Spaces","Spring 2006"]],
+"18.757":[["o","18-757-representations-of-lie-groups-fall-2023","Representations of Lie Groups","Fall 2023"]],
+"18.7831":[["o","18-783-elliptic-curves-fall-2025","Elliptic Curves","Fall 2025"],["o","18-783-elliptic-curves-spring-2021","Elliptic Curves","Spring 2021"]],
+"18.786":[["o","18-786-number-theory-ii-class-field-theory-spring-2016","Number Theory II: Class Field Theory","Spring 2016"],["o","18-786-topics-in-algebraic-number-theory-spring-2006","Topics in Algebraic Number Theory","Spring 2006"],["o","18-786-topics-in-algebraic-number-theory-spring-2010","Topics in Algebraic Number Theory","Spring 2010"]],
+"18.917":[["o","18-917-topics-in-algebraic-topology-the-sullivan-conjecture-fall-2007","Topics in Algebraic Topology: The Sullivan Conjecture","Fall 2007"]],
+"18.S096":[["o","18-s096-matrix-calculus-for-machine-learning-and-beyond-january-iap-2023","Matrix Calculus for Machine Learning and Beyond","IAP 2023"],["o","18-s096-topics-in-mathematics-of-data-science-fall-2015","Topics in Mathematics of Data Science","Fall 2015"],["o","18-s096-topics-in-mathematics-with-applications-in-finance-fall-2013","Topics in Mathematics with Applications in Finance","Fall 2013"]],
+"18.S097":[["o","18-s097-applied-category-theory-january-iap-2019","Applied Category Theory ","IAP 2019"]],
+"18.S190":[["o","18-s190-introduction-to-computational-thinking-with-julia-with-applications-to-modeling-the-covid-19-pandemic-spring-2020","Introduction to Computational Thinking with Julia, with Applications to Modeling the COVID-19 Pandemic","Spring 2020"],["o","18-s190-introduction-to-metric-spaces-january-iap-2023","Introduction to Metric Spaces ","IAP 2023"]],
+"18.S191":[["o","18-s191-introduction-to-computational-thinking-fall-2020","Introduction to Computational Thinking","Fall 2020"],["o","18-s191-introduction-to-computational-thinking-fall-2022","Introduction to Computational Thinking","Fall 2022"]],
+"18.S996":[["o","18-s996-category-theory-for-scientists-spring-2013","Category Theory for Scientists","Spring 2013"]],
+"18.S997":[["o","18-s997-high-dimensional-statistics-spring-2015","High-Dimensional Statistics","Spring 2015"],["o","18-s997-introduction-to-matlab-programming-fall-2011","Introduction To MATLAB Programming","Fall 2011"],["o","18-s997-the-polynomial-method-fall-2012","The Polynomial Method","Fall 2012"]],
+};
+for(const [id,editions] of Object.entries(archiveEditions)) RES[id]=[...(RES[id]||[]),...editions];
 const FIELDS={
  general:{name:"General mathematics",side:"both",b:"A broad mix with no single specialty. Good if you don't know yet.",core:{},els:["18.821","18.702","18.901","18.650","18.211","18.330"],st:[[],[],[]]},
  algebra:{name:"Algebra",side:"pure",b:"Groups, rings, fields and symmetry; leads to representation theory and algebraic geometry.",core:{LA:"18.700",ADV:"18.701"},els:["18.704","18.702","18.715","18.782","18.783","18.781"],
   st:[["18.090","18.700","18.703","18.701","18.702"],["18.704","18.715","18.721","18.782"],["18.705","18.706","18.725","18.745","18.755","18.783"]]},
  analysis:{name:"Analysis & geometry",side:"pure",b:"The rigorous theory behind calculus, extended to infinite dimensions, PDEs and manifolds.",core:{LA:"18.700",ADV:"18.950"},els:["18.104","18.101","18.102","18.103","18.112","18.152"],
-  st:[["18.090","18.100","18.700","18.701"],["18.101","18.102","18.103","18.104","18.112","18.152","18.950","18.994"],["18.125","18.155","18.952","18.965","18.966"]]},
+  st:[["18.090","18.100","18.100A","18.100B","18.100P","18.100Q","18.700","18.701"],["18.101","18.102","18.103","18.104","18.112","18.152","18.950","18.994"],["18.125","18.155","18.156","18.952","18.965","18.966"]]},
  logic:{name:"Logic",side:"pure",b:"Proof, computability and set theory. Pairs well with MIT Philosophy logic subjects.",core:{LA:"18.700",ADV:"18.510"},els:["18.504","18.404","18.701","18.702","18.901","18.781"],
-  st:[["18.090","18.510","18.701","18.700","18.703"],["18.400J","18.404","18.504"],[]]},
+  st:[["18.090","18.510","18.701","18.700","18.703"],["18.400J","18.404","18.504"],["18.515"]]},
  numbertheory:{name:"Number theory",side:"pure",b:"Primes, equations in whole numbers, and the algebra and geometry used to study them.",core:{LA:"18.700",ADV:"18.781"},els:["18.784","18.701","18.702","18.782","18.783","18.715"],
   st:[["18.090","18.700","18.703","18.701","18.702","18.781"],["18.704","18.721","18.782","18.784"],["18.705","18.725","18.783","18.785"]]},
  probstat:{name:"Probability & statistics",side:"pure",b:"Randomness made rigorous, from Markov chains to stochastic calculus.",core:{PS:"18.600",ADV:"18.701"},els:["18.604","18.650","18.615","18.642","18.102","18.675"],
-  st:[["18.090","18.065","18.100","18.600","18.700","18.701"],["18.102","18.103","18.112","18.200","18.211","18.615","18.642","18.650"],["18.125","18.675","18.676","18.677","18.338","18.416J","18.424","18.655","18.657"]]},
+  st:[["18.090","18.065","18.100","18.100A","18.100B","18.100P","18.100Q","18.600","18.700","18.701"],["18.102","18.103","18.112","18.200","18.211","18.615","18.642","18.650"],["18.125","18.675","18.676","18.677","18.338","18.416J","18.424","18.655","18.657"]]},
  topology:{name:"Topology & geometry",side:"pure",b:"Shapes up to continuous deformation, and smooth spaces called manifolds.",core:{LA:"18.700",ADV:"18.901"},els:["18.904","18.701","18.702","18.101","18.950","18.952"],
-  st:[["18.090","18.100","18.112","18.701","18.702","18.700","18.703","18.900","18.950"],["18.101","18.102","18.901","18.904","18.952","18.994"],["18.116","18.155","18.721","18.755","18.782","18.905","18.906","18.965","18.966"]]},
+  st:[["18.090","18.100","18.100A","18.100B","18.100P","18.100Q","18.112","18.701","18.702","18.700","18.703","18.900","18.950"],["18.101","18.102","18.901","18.904","18.952","18.994"],["18.116","18.155","18.721","18.755","18.782","18.905","18.906","18.965","18.966"]]},
  combinatorics:{name:"Combinatorics",side:"applied",b:"Counting, graphs and discrete structures, with links to algebra, probability and computer science.",core:{ADV:"18.701"},els:["18.204","18.200","18.211","18.212","18.453","18.702"],
-  st:[["18.090","18.100","18.200","18.400J","18.600","18.701","18.702","18.700","18.703","18.900"],["18.204","18.211","18.212","18.112","18.404","18.410J","18.453","18.721","18.781","18.901","18.950"],["18.225","18.226","18.338","18.455","18.615","18.705","18.715","18.725","18.745"]]},
+  st:[["18.090","18.100","18.100A","18.100B","18.100P","18.100Q","18.200","18.400J","18.600","18.701","18.702","18.700","18.703","18.900"],["18.204","18.211","18.212","18.112","18.404","18.410J","18.453","18.721","18.781","18.901","18.950"],["18.217","18.218","18.225","18.226","18.338","18.455","18.615","18.705","18.715","18.725","18.745"]]},
  cs:{name:"Theoretical computer science",side:"applied",b:"Algorithms, complexity and cryptography. Add EECS programming subjects alongside.",core:{ADV:"18.404"},els:["18.434","18.062J","18.410J","18.211","18.453","18.424"],
-  st:[["18.06","18.700","18.062J","18.090","18.200","18.330","18.600","18.650","18.701"],["18.204","18.211","18.400J","18.404","18.410J","18.424","18.434","18.453"],["18.337J","18.415J","18.416J","18.435J","18.455","18.783"]]},
+  st:[["18.06","18.C06J","18.700","18.062J","18.090","18.200","18.330","18.600","18.650","18.701"],["18.204","18.211","18.400J","18.404","18.410J","18.424","18.434","18.453"],["18.337J","18.415J","18.416J","18.425J","18.435J","18.437J","18.455","18.783"]]},
  econ:{name:"Economics & finance",side:"applied",b:"Probability, statistics and optimization for markets. Take economics (14) or management (15) subjects too.",core:{ADV:"18.330"},els:["18.650","18.642","18.615","18.065","18.604","18.675"],
-  st:[["18.03","18.05","18.06","18.700","18.065","18.090","18.300","18.330","18.600","18.650"],["18.100","18.152","18.303","18.453","18.642"],["18.103","18.125","18.675","18.676","18.677","18.335J","18.337J","18.338","18.352J","18.353J","18.355","18.615","18.655"]]},
+  st:[["18.03","18.05","18.06","18.C06J","18.700","18.065","18.090","18.300","18.330","18.600","18.650"],["18.100","18.100A","18.100B","18.100P","18.100Q","18.152","18.303","18.453","18.642"],["18.103","18.125","18.675","18.676","18.677","18.335J","18.337J","18.338","18.352J","18.353J","18.355","18.615","18.655"]]},
  cse:{name:"Computational science",side:"applied",b:"Numerical methods and scientific computing. Add computer science subjects alongside.",core:{ADV:"18.330"},els:["18.821","18.065","18.303","18.335J","18.337J","18.650"],
-  st:[["18.03","18.06","18.700","18.04","18.05","18.062J","18.065","18.090","18.200","18.303","18.330","18.600","18.650"],["18.100","18.404","18.434","18.410J","18.701"],["18.335J","18.336J","18.337J","18.338","18.415J"]]},
+  st:[["18.03","18.06","18.C06J","18.700","18.04","18.05","18.062J","18.065","18.090","18.200","18.303","18.330","18.600","18.650","18.S190","18.S191"],["18.100","18.100A","18.100B","18.100P","18.100Q","18.404","18.434","18.410J","18.701"],["18.335J","18.336J","18.337J","18.338","18.367","18.415J","18.437J"]]},
  physical:{name:"Physical applied math",side:"applied",b:"Differential equations for fluids, waves and nonlinear systems. Take 2–3 physics or engineering subjects too.",core:{ADV:"18.330"},els:["18.384","18.300","18.04","18.303","18.353J","18.354J"],
-  st:[["18.03","18.04","18.06","18.700","18.090","18.300","18.303","18.330","18.352J","18.353J","18.354J","18.600","18.650"],["18.100","18.112","18.152","18.384","18.417"],["18.102","18.103","18.305","18.306","18.335J","18.355"]]},
+  st:[["18.03","18.04","18.06","18.C06J","18.700","18.090","18.300","18.303","18.330","18.352J","18.353J","18.354J","18.600","18.650"],["18.100","18.100A","18.100B","18.100P","18.100Q","18.112","18.152","18.384","18.417"],["18.102","18.103","18.305","18.306","18.335J","18.355","18.357","18.367","18.369J","18.376J","18.377J"]]},
  datasci:{name:"Statistics & data science",side:"applied",b:"Statistics, matrix methods and probability for working with data.",core:{ADV:"18.330"},els:["18.204","18.200","18.650","18.065","18.642","18.615"],
-  st:[["18.05","18.06","18.700","18.062J","18.065","18.090","18.100","18.200","18.330","18.600","18.650","18.701"],["18.102","18.112","18.204","18.642"],["18.125","18.675","18.676","18.335J","18.338","18.615","18.657"]]}
+  st:[["18.05","18.06","18.C06J","18.700","18.062J","18.065","18.090","18.100","18.100A","18.100B","18.100P","18.100Q","18.200","18.330","18.600","18.650","18.701"],["18.102","18.112","18.204","18.642"],["18.125","18.675","18.676","18.335J","18.338","18.615","18.657"]]}
 };
 const CORE26=[
  {k:"DE",label:"Differential equations",o:["18.03","18.152","18.303"],def:"18.03"},
- {k:"LA",label:"Linear algebra",o:["18.06","18.700","18.701"],def:"18.06"},
- {k:"AN",label:"Analysis",o:["18.100"],def:"18.100"},
+ {k:"LA",label:"Linear algebra",o:["18.06","18.C06J","18.700","18.701"],def:"18.06"},
+ {k:"AN",label:"Analysis",o:["18.100","18.100A","18.100B","18.100P","18.100Q"],def:"18.100"},
  {k:"PS",label:"Probability & statistics",o:["18.05","18.600"],def:"18.600"},
  {k:"ADV",label:"Advanced mathematical subject",o:["18.330","18.404","18.410J","18.510","18.701","18.702","18.703","18.710","18.781","18.901","18.950"],def:"18.701"}];
 const G1=["18.204","18.211","18.212","18.400J","18.404","18.410J","18.424","18.434","18.453","18.600","18.650"], G2=["18.303","18.353J","18.354J","18.384","18.352J","18.330"];
 const CIMA=["18.104","18.204","18.384","18.424","18.434","18.504","18.604","18.704","18.784","18.821","18.904","18.994"];
 const SEM=["18.104","18.504","18.704","18.784","18.904","18.994"];
 const OVERLAP=[["18.06","18.700"],["18.05","18.600"],["18.701","18.703"],["18.400J","18.404"],["18.04","18.112"]];
-const MATH=N.filter(n=>n.id.startsWith("18.")&&!["18.01","18.02"].includes(n.id)).map(n=>n.id);
+function twelveUnitElective(n){
+  if(!/^18\.\d/.test(n.id)||/^18\.0[123]/.test(n.id)) return false;
+  const units=n.catalog?.units.match(/^(\d+)-(\d+)-(\d+) units/);
+  return units && units.slice(1).reduce((sum,value)=>sum+Number(value),0)===12;
+}
+const MATH=N.filter(n=>(plannedSubjects.has(n.id)||twelveUnitElective(n))&&n.id.startsWith("18.")&&!["18.01","18.02"].includes(n.id)).map(n=>n.id);
 
-const isAdv=id=>["18.090","18.085","18.C21","18.C25"].includes(id)||(/^18\.\d/.test(id)&&+id[3]>=1);
+const isAdv=id=>["18.090","18.085","18.C21","18.C25"].includes(baseNumber(id))||(/^18\.\d/.test(id)&&+id[3]>=1);
 const lvl=n=>n.ext?"ext":(n.id==="18.01"||n.id==="18.02")?"gir":(n.id==="18.090"||n.id==="18.062J")?"bridge":isAdv(n.id)?"adv":"low";
-const groups=n=>[...(n.p||[]),...(n.c||[])];
+let catalogPaths=false;
+const pre=n=>(catalogPaths?n.catalogP:null)||n.p||[];
+const coreq=n=>(catalogPaths?n.catalogC:null)||n.c||[];
+const groups=n=>[...pre(n),...coreq(n)];
+const registrar=n=>"https://student.mit.edu/catalog/"+n.catalog.registrar+".html#"+baseNumber(n.number);
+function facts(n){
+  const r=n.catalog;
+  if(!r) return "";
+  return [r.level,r.offering,r.units,...r.aliases].filter(Boolean).map(esc).join(" · ");
+}
 const kids=id=>N.filter(n=>groups(n).some(g=>g.includes(id)));
 const ocw=id=>"https://ocw.mit.edu/search/?q="+encodeURIComponent(id.replace(/J$/,""));
 const catUrl=id=>"https://catalog.mit.edu/subjects/"+id.split(".")[0]+"/";
@@ -484,13 +785,14 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",
 // Shortest prerequisite closure: for every OR-group not yet satisfied, add the alternative that brings in the fewest new subjects.
 const naiveMemo={};
 function naive(id){
-  if(naiveMemo[id]) return naiveMemo[id];
+  const key=Number(catalogPaths)+id; if(naiveMemo[key]) return naiveMemo[key];
   const s=new Set([id]), n=M[id];
+  naiveMemo[key]=s;
   if(n) groups(n).forEach(g=>{
     let best=null; g.filter(a=>M[a]).forEach(a=>{const c=naive(a);if(!best||c.size<best.size)best=c});
     if(best) best.forEach(x=>s.add(x));
   });
-  return naiveMemo[id]=s;
+  return s;
 }
 function close(seed,withRec){
   const S=new Set(seed), added=[], stack=[...seed];
@@ -515,8 +817,8 @@ function schedule(S){
   while(ids.some(id=>!(id in sem))&&guard++<200){
     ids.filter(id=>!(id in sem)).sort((a,b)=>depth(a)-depth(b)).forEach(id=>{
       const n=M[id]; let e=0, ok=true;
-      [...(n.p||[]),...(n.rec||[])].forEach(g=>{const h=g.filter(a=>S.has(a));if(!h.length)return;const d=h.filter(a=>a in sem);if(!d.length){ok=false;return}e=Math.max(e,Math.min(...d.map(a=>sem[a]))+1)});
-      (n.c||[]).forEach(g=>{const h=g.filter(a=>S.has(a));if(!h.length)return;const d=h.filter(a=>a in sem);if(!d.length){ok=false;return}e=Math.max(e,Math.min(...d.map(a=>sem[a])))});
+      [...pre(n),...(n.rec||[])].forEach(g=>{const h=g.filter(a=>S.has(a));if(!h.length)return;const d=h.filter(a=>a in sem);if(!d.length){ok=false;return}e=Math.max(e,Math.min(...d.map(a=>sem[a]))+1)});
+      coreq(n).forEach(g=>{const h=g.filter(a=>S.has(a));if(!h.length)return;const d=h.filter(a=>a in sem);if(!d.length){ok=false;return}e=Math.max(e,Math.min(...d.map(a=>sem[a])))});
       if(n.two){const adv=ids.filter(x=>x!==id&&isAdv(x)&&x!=="18.090"&&x in sem).map(x=>sem[x]).sort((a,b)=>a-b);if(adv.length<2){ok=adv.length>=ids.filter(x=>x!==id&&isAdv(x)&&x!=="18.090").length;if(!ok)return;}else e=Math.max(e,adv[1]+1)}
       if(!ok) return;
       const counts=id.startsWith("18.");
@@ -528,14 +830,14 @@ function schedule(S){
 }
 const depMemo={};
 function depth(id){
-  if(id in depMemo) return depMemo[id];
-  const n=M[id]; if(!n) return 0; depMemo[id]=0;
+  const key=Number(catalogPaths)+id; if(key in depMemo) return depMemo[key];
+  const n=M[id]; if(!n) return 0; depMemo[key]=0;
   let d=0;
   // Every listed prerequisite, including each OR alternative, sits on a higher row, so no line runs sideways or up.
-  [...(n.p||[]),...(n.rec||[])].forEach(g=>g.filter(a=>M[a]).forEach(a=>d=Math.max(d,1+depth(a))));
-  (n.c||[]).forEach(g=>g.filter(a=>M[a]).forEach(a=>d=Math.max(d,1+depth(a))));
+  [...pre(n),...(n.rec||[])].forEach(g=>g.filter(a=>M[a]).forEach(a=>d=Math.max(d,1+depth(a))));
+  coreq(n).forEach(g=>g.filter(a=>M[a]).forEach(a=>d=Math.max(d,1+depth(a))));
   if(n.two) d=Math.max(d,3);
-  return depMemo[id]=d;
+  return depMemo[key]=d;
 }
 
 // ---------- Tracks ----------
@@ -548,7 +850,7 @@ function buildTrack(key){
   }
   if(key==="pure") return {name:"Pure Math option",rules:"pre",blurb:"The older Pure option, for students who entered before Fall 2026. Fixed core, then your choice of analysis subject and seminar.",slots:[
     {label:"Differential equations",o:["18.03","18.152","18.303"],def:"18.03",role:"core"},
-    {label:"Real analysis",o:["18.100"],def:"18.100",role:"core"},{label:"Algebra I",o:["18.701"],def:"18.701",role:"core"},
+    {label:"Real analysis",o:["18.100","18.100A","18.100B","18.100P","18.100Q"],def:"18.100",role:"core"},{label:"Algebra I",o:["18.701"],def:"18.701",role:"core"},
     {label:"Algebra II",o:["18.702"],def:"18.702",role:"core"},{label:"Topology",o:["18.901"],def:"18.901",role:"core"},
     {label:"One of 18.101 / 102 / 103",o:["18.101","18.102","18.103"],def:"18.101",role:"core"},
     {label:"Undergraduate seminar",o:SEM,def:"18.904",role:"core"},
@@ -556,14 +858,14 @@ function buildTrack(key){
   if(key==="applied") return {name:"Applied Math option",rules:"pre",blurb:"The older Applied option, for students who entered before Fall 2026. Five core subjects, then four from two groups.",slots:[
     {label:"Differential equations",o:["18.03","18.152","18.303"],def:"18.03",role:"core"},
     {label:"Complex variables",o:["18.04","18.112"],def:"18.04",role:"core"},
-    {label:"Linear algebra",o:["18.06","18.700","18.701"],def:"18.06",role:"core"},
+    {label:"Linear algebra",o:["18.06","18.C06J","18.700","18.701"],def:"18.06",role:"core"},
     {label:"Discrete applied math",o:["18.200"],def:"18.200",role:"core"},{label:"Continuum applied math",o:["18.300"],def:"18.300",role:"core"},
     {label:"Group 1 (discrete, CS, probability)",o:G1,def:"18.204",role:"elective"},
     {label:"Group 2 (continuum, numerics)",o:G2,def:"18.303",role:"elective"},
     {label:"Group 1 or 2",o:[...G1,...G2],def:"18.650",role:"elective"},{label:"Group 1 or 2",o:[...G1,...G2],def:"18.330",role:"elective"}]};
   if(key==="c18") return {name:"Course 18C: Mathematics with Computer Science",rules:"pre",blurb:"The joint math and computer science major as listed on the pre-Fall 2026 page. Half the work is EECS programming and systems.",slots:[
     {label:"Differential equations",o:["18.03","18.152","18.303"],def:"18.03",role:"core"},
-    {label:"Linear algebra",o:["18.06","18.700","18.701"],def:"18.06",role:"core"},
+    {label:"Linear algebra",o:["18.06","18.C06J","18.700","18.701"],def:"18.06",role:"core"},
     {label:"Algorithms",o:["18.410J"],def:"18.410J",role:"core"},
     {label:"Discrete math",o:["18.062J","18.200"],def:"18.062J",role:"core"},
     {label:"Theory of computation",o:["18.400J","18.404"],def:"18.404",role:"core"},
@@ -578,7 +880,7 @@ function checks(track,picks,S){
   if(dup.length) out.push([false,"Pick a different subject for each slot ("+[...new Set(dup)].join(", ")+" appears twice)."]);
   OVERLAP.forEach(([a,b])=>{if(S.has(a)&&S.has(b)) out.push([false,`${a} and ${b} overlap a lot, so the department may not count both.`])});
   const cimA=math.filter(x=>CIMA.includes(x));
-  const cimB=S.has("18.100")||S.has("18.200");
+  const cimB=["18.100","18.100P","18.100Q","18.200"].some(id=>S.has(id));
   const cimOk=cimA.length>=2||(cimA.length>=1&&cimB);
   if(track.rules==="2026"){
     out.unshift([math.length>=11,`${math.length} math subjects (11 needed).`],[adv>=7,`${adv} advanced subjects, numbered 18.1xx and up or 18.090 (7 needed).`]);
@@ -624,7 +926,7 @@ function degLine(id){
 function card(id,role,roleLabel){
   const n=M[id], p=primary(id), more=(RES[id]||[]).length;
   return `<div class="cc lvl-${lvl(n)} role-${role}"><button type="button" class="ccb" data-open="${id}"><span class="n">${id}</span><span class="s">${esc(n.s)}</span>${roleLabel?`<span class="r">${roleLabel}</span>`:""}</button>
-    ${p?`<a class="ccl" href="${resUrl(p)}" target="_blank" rel="noopener" title="${esc(p[2])}">Open course ↗</a>${more>1?`<button type="button" class="ccm" data-open="${id}">+${more-1} more</button>`:""}`:`<span class="ccn">No free course online</span>`}${degLine(id)}</div>`;
+    ${p?`<a class="ccl" href="${resUrl(p)}" target="_blank" rel="noopener" title="${esc(p[2])}">Open course ↗</a>${more>1?`<button type="button" class="ccm" data-open="${id}">+${more-1} more</button>`:""}`:`<a class="ccn" href="${ocw(id)}">Search MIT OpenCourseWare</a>`}${degLine(id)}</div>`;
 }
 function years(sem,roleOf){
   const max=Math.max(7,...Object.values(sem)), Y=Math.ceil((max+1)/2), out=[];
@@ -694,7 +996,7 @@ function viewPlan(){
     let opts=s.o.filter(x=>M[x]);
     const inRoad=opts.filter(x=>roadmap.has(x)), rest=opts.filter(x=>!roadmap.has(x));
     const mk=list=>list.map(x=>`<option value="${x}"${x===picks[i]?" selected":""}>${esc(optLabel(x))}</option>`).join("");
-    const body=s.role==="elective"&&inRoad.length&&rest.length?`<optgroup label="In the ${fieldOf.name} roadmap">${mk(inRoad)}</optgroup><optgroup label="Any other math subject">${mk(rest)}</optgroup>`:mk(opts);
+    const body=s.role==="elective"&&inRoad.length&&rest.length?`<optgroup label="In the ${fieldOf.name} roadmap">${mk(inRoad)}</optgroup><optgroup label="Other elective choices">${mk(rest)}</optgroup>`:mk(opts);
     const dup=picks.indexOf(picks[i])!==i;
     return `<div class="slot${dup?" warn":""}"><label for="slot${i}">${s.label}</label><select id="slot${i}" data-slot="${i}">${body}</select>${dup?'<span class="why">Already used above</span>':""}</div>`;
   }).join("");
@@ -725,26 +1027,33 @@ function viewPlan(){
 function viewPath(){
   const req=close([target]).S, S=close([target],true).S, sem=schedule(S);
   const n=M[target];
+  const levels=layersOf(S);
+  const steps=[];
+  for(const id of S) (steps[levels[id]]??=[]).push(id);
   const before=[...req].filter(x=>x!==target), extra=[...S].filter(x=>!req.has(x)&&!["18.01","18.02"].includes(x));
   recSet=new Set(extra);
   const decisions=[];
   [...S].forEach(id=>groups(M[id]).forEach(g=>{
     const alts=g.filter(a=>M[a]); if(alts.length<2) return;
     const chosen=alts.find(a=>S.has(a));
-    decisions.push(`<li>For ${chip(id)}: ${alts.map(a=>a===chosen?`<b>${chip(a)}</b>`:chip(a)).join(' <span class="or">or</span> ')}. The bold one gives the shortest route.</li>`);
+    decisions.push(`<li>For ${chip(id)}: ${alts.map(a=>a===chosen?`<b>${chip(a)}</b>`:chip(a)).join(' <span class="or">or</span> ')}. The example uses the subject in bold.</li>`);
   }));
   const roleOf=id=>id===target?["target","goal"]:["18.01","18.02"].includes(id)?["gir","GIR"]:recSet.has(id)?["rec","recommended"]:["prereq",""];
-  const quick=["18.702","18.901","18.721","18.675","18.410J","18.965","18.650","18.384"];
+  const quick=["18.063","18.702","18.901","18.721","18.675","18.410J","18.965","18.650","18.384"];
   panel.innerHTML=`
-    <p class="lede">Pick a subject and see the shortest set of subjects you'd need to take before it, laid out term by term.</p>
+    <p class="lede">Pick a subject to see its prerequisites and a possible study order.</p>
     <div class="pathbar">
       <div class="search"><label for="target">Where do you want to get to?</label>
-        <select id="target">${N.filter(x=>!x.ext).sort((a,b)=>a.id.localeCompare(b.id,undefined,{numeric:true})).map(x=>`<option value="${x.id}"${x.id===target?" selected":""}>${esc(x.id+" · "+x.t)}</option>`).join("")}</select></div>
+        <select id="target">${N.filter(x=>!x.ext).sort((a,b)=>a.id.localeCompare(b.id,undefined,{numeric:true})).map(x=>`<option value="${x.id}"${x.id===target?" selected":""}>${esc((x.number||x.id)+" · "+x.t)}</option>`).join("")}</select></div>
     </div>
     <div class="quick">Popular goals: ${quick.map(chip).join("")}</div>
     <div class="card">
-      <p class="summary">${before.length||!n.rec?`To take <b>${target}</b> ${esc(n.t)}, you need ${before.length} subject${before.length===1?"":"s"} first.`:`Officially, <b>${target}</b> ${esc(n.t)} needs only the instructor's permission.`}${extra.length?` The road also shows ${extra.length} recommended subject${extra.length===1?"":"s"} (dashed): not required, but the background the course assumes.`:""} ${extra.length?"Following that path, the earliest":"The earliest"} you could take it is ${sem[target]%2?"spring":"fall"} of year ${Math.floor(sem[target]/2)+1}.</p>
-      ${years(sem,roleOf)}
+      ${n.catalog?`<p class="summary"><b>${esc(n.t)}</b> · ${facts(n)}</p>
+      <p>MIT prerequisites: ${esc(n.catalog.rule)}</p>
+      <p>One route through the mapped prerequisites, in study order. See each subject’s catalog conditions and offering terms.</p>
+      ${steps.map((ids,step)=>`<p><strong>Step ${step+1}</strong> ${ids.map(chip).join(" ")}</p>`).join("")}
+      ${plannedSubjects.has(target)?`<details><summary>Example semester sequence</summary><p>Illustrative workload. Check the Registrar for offering terms.</p>${years(sem,roleOf)}</details>`:""}`:`<p class="summary">${before.length||!n.rec?`To take <b>${target}</b> ${esc(n.t)}, you need ${before.length} subject${before.length===1?"":"s"} first.`:`Officially, <b>${target}</b> ${esc(n.t)} needs only the instructor's permission.`}${extra.length?` The road also shows ${extra.length} recommended subject${extra.length===1?"":"s"} (dashed): not required, but the background the course assumes.`:""} ${extra.length?"Following that path, the earliest":"The earliest"} you could take it is ${sem[target]%2?"spring":"fall"} of year ${Math.floor(sem[target]/2)+1}.</p>
+      ${years(sem,roleOf)}`}
     </div>
     ${decisions.length?`<div class="card"><h3>Choices along the way</h3><ul class="choices">${decisions.join("")}</ul></div>`:""}`;
   highlight=S; showing=`Highlighted: the road to ${target}${extra.length?`, including ${extra.length} recommended (dashed)`:""}`;
@@ -757,13 +1066,15 @@ function viewExplore(){
     <div class="pickers">
       <div class="pickrow"><span class="lab">Pure fields</span>${Object.entries(FIELDS).filter(([k,x])=>x.side==="pure").map(([k,x])=>`<button type="button" class="pill" data-field="${k}" aria-pressed="${exploreField===k}">${x.name}</button>`).join("")}</div>
       <div class="pickrow"><span class="lab">Applied fields</span>${Object.entries(FIELDS).filter(([k,x])=>x.side==="applied").map(([k,x])=>`<button type="button" class="pill" data-field="${k}" aria-pressed="${exploreField===k}">${x.name}</button>`).join("")}
+        <button type="button" class="pill" data-field="catalog" aria-pressed="${exploreField==="catalog"}">Catalog only</button>
         <button type="button" class="pill" data-field="" aria-pressed="${!exploreField}">Show everything</button></div>
     </div>
     ${f?`<div class="card"><h3>${f.name}</h3><p style="margin:0 0 12px">${esc(f.b)}</p>
       ${["Stage 1","Stage 2","Stage 3"].map((l,i)=>`<div style="margin-bottom:10px"><div class="and">${l.toUpperCase()}</div><div class="chips">${f.st[i].filter(x=>M[x]).map(chip).join("")||'<span class="or">No subjects listed</span>'}</div></div>`).join("")}
       <button type="button" class="primary" data-plan="${exploreField}">Plan a degree in ${f.name}</button></div>`:""}`;
-  highlight=f?new Set(f.st.flat().filter(x=>M[x])):new Set();
-  showing=f?`Highlighted: ${f.name} roadmap`:"Every subject on the map";
+  const staged=new Set(Object.values(FIELDS).filter(field=>field.side!=="both").flatMap(field=>field.st.flat()));
+  highlight=exploreField==="catalog"?new Set(N.filter(n=>n.catalog&&!staged.has(n.id)).map(n=>n.id)):f?new Set(f.st.flat().filter(x=>M[x])):new Set();
+  showing=exploreField==="catalog"?"Catalog subjects outside the department roadmaps":f?`Highlighted: ${f.name} roadmap`:"Every subject on the map";
 }
 
 function chip(id){return `<button type="button" class="chip" data-open="${id}">${id}</button>`}
@@ -780,8 +1091,8 @@ function layersOf(S){
   const lv=x=>{
     if(x in L) return L[x];
     const n=M[x]; L[x]=0; let d=0;
-    [...(n.p||[]),...(n.rec||[])].forEach(g=>{const v=g.filter(a=>S.has(a)).map(lv);if(v.length)d=Math.max(d,1+Math.min(...v))});
-    (n.c||[]).forEach(g=>{const v=g.filter(a=>S.has(a)).map(lv);if(v.length)d=Math.max(d,Math.min(...v))});
+    [...pre(n),...(n.rec||[])].forEach(g=>{const v=g.filter(a=>S.has(a)).map(lv);if(v.length)d=Math.max(d,1+Math.min(...v))});
+    coreq(n).forEach(g=>{const v=g.filter(a=>S.has(a)).map(lv);if(v.length)d=Math.max(d,Math.min(...v))});
     if(n.two){const v=[...S].filter(a=>a!==x&&isAdv(a)&&a!=="18.090").map(lv).sort((a,b)=>a-b);if(v.length>=2)d=Math.max(d,v[1]+1)}
     return L[x]=d;
   };
@@ -791,7 +1102,7 @@ let VR=null, STEPS=[];
 function lines(L){
   const sub={}, sb=x=>{
     if(x in sub) return sub[x]; sub[x]=0; let d=0;
-    (M[x].c||[]).forEach(g=>g.forEach(a=>{if(a in L&&L[a]===L[x]) d=Math.max(d,1+sb(a))}));
+    coreq(M[x]).forEach(g=>g.forEach(a=>{if(a in L&&L[a]===L[x]) d=Math.max(d,1+sb(a))}));
     return sub[x]=d;
   };
   Object.keys(L).forEach(sb);
@@ -836,7 +1147,7 @@ function showHighlighted(){
 function drawMap(){
   const H1=highlight, any=H1.size>0;
   let e="",g="";
-  N.forEach(n=>{[[n.p,false],[n.c,true],[n.rec,false,true]].forEach(([gs,co,rc])=>(gs||[]).forEach(gr=>gr.forEach(a=>{
+  N.forEach(n=>{[[pre(n),false],[coreq(n),true],[n.rec,false,true]].forEach(([gs,co,rc])=>(gs||[]).forEach(gr=>gr.forEach(a=>{
     if(!POS[a]||!POS[n.id]) return;
     if(LV&&(co?LV[a]>LV[n.id]:LV[a]>=LV[n.id])) return;
     const [x1,y1]=POS[a],[x2,y2]=POS[n.id],my=(y1+y2)/2+11;
@@ -853,7 +1164,7 @@ function drawMap(){
     g+=`<g class="${cls.join(" ")}" data-open="${n.id}" transform="translate(${x},${y})" tabindex="0" role="button" aria-label="${esc(n.id+" "+n.t)}">
       <rect class="hit" x="-49" y="-20" width="98" height="42" rx="6"/>
       <text class="num" y="0" text-anchor="middle">${n.id}</text>
-      <text class="ttl" y="14" text-anchor="middle">${esc(n.s)}</text>
+      <text class="ttl" y="14" text-anchor="middle">${esc(n.s.length>17?n.s.slice(0,16)+"…":n.s)}</text>
       ${n.grad?`<text class="gt" x="46" y="-11" text-anchor="end">GRAD</text>`:""}</g>`;
   });
   const ay=H-34;
@@ -887,9 +1198,9 @@ const drawer=document.getElementById("drawer");
 function open(id){
   const n=M[id]; if(!n) return; focus=id;
   const L={gir:"General Institute Requirement",low:"Intermediate math subject",bridge:"Bridge subject",adv:"Advanced math subject",ext:"Outside Course 18"}[lvl(n)];
-  const need=n.two?"<p>Any two math subjects numbered 18.100 or above.</p>":
+  const need=n.catalog?`<p>${esc(n.catalog.rule)}</p>`:n.two?"<p>Any two math subjects numbered 18.100 or above.</p>":
     groups(n).length?groups(n).map((g,i)=>`<div class="chips">${g.map(a=>M[a]?chip(a):`<span class="tag">${a}</span>`).join(' <span class="or">or</span> ')}${i>=(n.p||[]).length?' <span class="or">(take at the same time or before)</span>':""}</div>`).join('<div class="and">AND</div>'):"<p>No formal prerequisites.</p>";
-  const ks=kids(id);
+  const ks=N.filter(subject=>[...(subject.catalogP||subject.p||[]),...(subject.catalogC||subject.c||[])].some(group=>group.includes(id)));
   const fields=Object.values(FIELDS).flatMap(f=>f.st.map((s,i)=>s.includes(id)?`${f.name} · Stage ${i+1}`:null)).filter(Boolean);
   const counts=[];
   CORE26.forEach(c=>{if(c.o.includes(id)) counts.push("Core: "+c.label)});
@@ -897,8 +1208,10 @@ function open(id){
   if(CIMA.includes(id)||id==="18.200"||id==="18.100") counts.push(id==="18.100"?"CI-M if you take P or Q":id==="18.200"?"CI-M (18.200, not 18.200A)":"CI-M");
   drawer.innerHTML=`<button type="button" class="x" id="dx" aria-label="Close details">✕</button>
     <div><div class="eyebrow">${L}${n.grad?" · graduate level":""}</div>
-    <h2 style="color:var(--${lvl(n)})">${id}</h2><h3>${esc(n.t)}</h3></div>
-    <p>${esc(n.d||"")}</p>
+    <h2 style="color:var(--${lvl(n)})">${n.number||id}</h2><h3>${esc(n.t)}</h3></div>
+    ${n.d?`<p>${esc(n.d)}</p>`:""}
+    ${n.catalog?`<p>${facts(n)} · <a href="${registrar(n)}">MIT Registrar</a></p>`:""}
+    ${id==="18.S096"?`<p>IAP 2023 offering: ${chip("18.063")} Matrix Calculus for Machine Learning and Beyond.</p>`:""}
     ${n.ext?"":`<div class="chips"><button type="button" class="primary" data-road="${id}">Show the road to ${id}</button>${n.two?"":`<button type="button" data-sort="${id}">Sort its prerequisites on the map</button>`}</div>`}
     <div><h4>You need first</h4>${need}</div>
     ${n.rec?`<div><h4>Recommended first (not required)</h4>${n.rec.map(g=>`<div class="chips">${g.map(chip).join(' <span class="or">or</span> ')}</div>`).join('<div class="and">AND</div>')}</div>`:""}
@@ -906,7 +1219,7 @@ function open(id){
     <div><h4>Degrees that use it</h4>${(DEG[id]||[]).length?`<p class="or" style="margin-bottom:6px">In the sample plan for ${DEG[id].length} of ${TRACKS.length} degrees. Click one to open its plan.</p><ul class="deglist">${DEG[id].map(d=>`<li><button type="button" data-plan="${d.k}"><span>${esc(d.name)}</span><span class="rl">${esc(d.role)}</span></button></li>`).join("")}</ul>`:"<p>No sample degree plan uses it. You can still swap it into a plan as an elective if it counts.</p>"}</div>
     ${counts.length?`<div><h4>Counts toward</h4><div class="chips">${counts.map(t=>`<span class="tag">${t}</span>`).join("")}</div></div>`:""}
     ${fields.length?`<div><h4>Department roadmaps</h4><div class="chips">${fields.map(t=>`<span class="tag">${t}</span>`).join("")}</div></div>`:""}
-    <div><h4>Study it</h4>${(RES[id]||[]).length?`<ul class="res">${RES[id].map(r=>r[0]==="b"?`<li><span class="rk">Textbook</span><span>${esc(r[1])}</span></li>`:`<li><span class="rk">${r[0]==="o"?"MIT OCW":"Web"}${r[3]?" · "+r[3]:""}</span><a href="${resUrl(r)}" target="_blank" rel="noopener">${esc(r[2])}</a></li>`).join("")}</ul>`:`<p>MIT hasn't published this subject on OpenCourseWare.${CIMA.includes(id)?" Seminar topics change every year, so there is no fixed course to follow.":""}</p>`}
+    <div><h4>Study it</h4>${(RES[id]||[]).length?`<ul class="res">${RES[id].map(r=>r[0]==="b"?`<li><span class="rk">Textbook</span><span>${esc(r[1])}</span></li>`:`<li><span class="rk">${r[0]==="o"?"MIT OCW":"Web"}${r[3]?" · "+r[3]:""}</span><a href="${resUrl(r)}" target="_blank" rel="noopener">${esc(r[2])}</a></li>`).join("")}</ul>`:`<p><a href="${ocw(id)}">Search MIT OpenCourseWare</a>.${CIMA.includes(id)?" Seminar topics change every year, so there is no fixed course to follow.":""}</p>`}
       <p class="or" style="margin-top:8px">Official description and current schedule: <a href="${catUrl(id)}" target="_blank" rel="noopener">MIT Catalog, Course ${id.split(".")[0]}</a></p></div>`;
   drawer.hidden=false; drawMap();
   document.getElementById("dx").focus({preventScroll:true});
@@ -915,10 +1228,11 @@ function closeDrawer(){drawer.hidden=true;focus=null;drawMap()}
 
 // ---------- Render & events ----------
 function render(){
+  catalogPaths=tab==="path"||tab==="explore";
   document.querySelectorAll(".tab").forEach(t=>t.setAttribute("aria-selected",t.dataset.tab===tab));
   cmp=null; recSet=new Set(); degreeIndex();
   ({plan:viewPlan,path:viewPath,compare:viewCompare,explore:viewExplore})[tab]();
-  if(isolate&&!sortFor){const w=W;relayout();if(W!==w)fitZoom()}
+  const previousWidth=W; relayout(); if(isolate&&W!==previousWidth) fitZoom();
   drawMap(); persist();
 }
 document.querySelector(".tabs").addEventListener("click",e=>{const t=e.target.closest(".tab");if(t){tab=t.dataset.tab;if(sortFor){sortFor=null;relayout();zoom=0.8}render()}});
@@ -964,10 +1278,17 @@ document.addEventListener("change",e=>{
 svg.addEventListener("keydown",e=>{const g=e.target.closest(".node");if(g&&(e.key==="Enter"||e.key===" ")){e.preventDefault();open(g.dataset.open)}});
 document.addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(!drawer.hidden)closeDrawer();else if(mapEl.classList.contains("full"))setFull(false)});
 const dl=document.getElementById("courselist");
-dl.innerHTML=N.map(n=>`<option value="${n.id} · ${esc(n.t)}"></option>`).join("");
+const lookup=N.flatMap(n=>{
+  const names=new Set([n.id,n.number,...(n.catalog?.aliases||[])].filter(Boolean));
+  if(n.number) names.add(baseNumber(n.number));
+  return [...names].map(name=>({label:name+" · "+n.t,id:n.id}));
+});
+lookup.push({label:"18.S096 · Matrix Calculus for Machine Learning and Beyond (IAP 2023)",id:"18.063"});
+dl.innerHTML=lookup.map(x=>`<option value="${esc(x.label)}"></option>`).join("");
 document.getElementById("find").addEventListener("change",e=>{
   const v=e.target.value.trim().toLowerCase(); if(!v) return;
-  const hit=N.find(n=>v.startsWith(n.id.toLowerCase()+" "))||N.find(n=>n.id.toLowerCase()===v)||N.find(n=>(n.id+" "+n.t+" "+n.s).toLowerCase().includes(v));
+  const entry=lookup.find(x=>x.label.toLowerCase()===v);
+  const hit=M[entry?.id]||M[atlasIds.get(baseNumber(v.toUpperCase()))]||N.find(n=>v.startsWith(n.id.toLowerCase()+" "))||N.find(n=>n.id.toLowerCase()===v)||N.find(n=>(n.id+" "+n.t+" "+n.s).toLowerCase().includes(v));
   if(hit){open(hit.id);e.target.value=""}
 });
 document.getElementById("zin").addEventListener("click",()=>{zoom=Math.min(2,zoom+0.1);applyZoom()});
@@ -975,7 +1296,7 @@ document.getElementById("zout").addEventListener("click",()=>{zoom=Math.max(0.3,
 document.getElementById("zfit").addEventListener("click",()=>{zoom=Math.max(0.3,(document.getElementById("mapscroll").clientWidth-4)/W);drawMap()});
 render();
 // Deep link from the subject pages: #18.701 opens that subject.
-{const d=decodeURIComponent((location.hash||"").slice(1)); if(M[d]) open(d);}
+{const d=decodeURIComponent((location.hash||"").slice(1)); const id=M[d]?d:atlasIds.get(baseNumber(d)); if(id) open(id);}
 </script>
 </body>
 </html>
